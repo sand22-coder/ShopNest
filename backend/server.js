@@ -41,6 +41,15 @@ app.use('/api/orders', require('./routes/orderRoutes'));
 app.use('/api/payment', require('./routes/paymentRoutes'));
 app.use('/api/analytics', require('./routes/analyticsRoutes'));
 
+// Import user routes
+const userRoutes = require("./routes/userRoutes");
+
+
+// Use user routes
+app.use("/api/users", userRoutes);
+
+
+
 // Serve frontend in production
 if (process.env.NODE_ENV === 'production') {
   app.use(express.static(path.join(__dirname, '../frontend/build')));

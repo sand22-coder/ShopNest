@@ -11,7 +11,8 @@ const userSchema = new mongoose.Schema({
   emailChangeToken: { type: String, default: null },
   emailChangeExpires: { type: Date, default: null },
   passwordChangedAt: { type: Date, default: null },
-  tokenVersion: { type: Number, default: 0 }
+  tokenVersion: { type: Number, default: 0 },
+  profileImage: {type: String,default: ""}
 }, { timestamps: true });
 
 // Database-level guard against accidentally creating more than one Super Admin.
