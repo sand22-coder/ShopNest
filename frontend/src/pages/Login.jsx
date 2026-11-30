@@ -4,6 +4,7 @@ import { AuthContext } from '../context/AuthContext';
 import '../styles/auth.css';
 
 const Login = () => {
+  const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const { login } = useContext(AuthContext);
@@ -11,6 +12,8 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    setLoading(true);
     try {
       const res = await fetch('https://shopnest-backend-399l.onrender.com/api/auth/login', {
         method: 'POST',
@@ -26,6 +29,8 @@ const Login = () => {
       }
     } catch (error) {
       console.error(error);
+    } finally {
+    setLoading(false);
     }
   };
 
@@ -35,7 +40,16 @@ const Login = () => {
         <h2>Login</h2>
         <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required />
         <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required />
-        <button type="submit" className="btn">Login</button>
+        <button type="submit" disabled={loading}>
+        {loading ? (
+          <>
+            <span className="spinner"></span>
+            Processing...
+          </>
+          ) : (
+            "Login"
+          )}
+        </button>
         <p><Link to="/forgot-password">Forgot Password?</Link></p>
         <p>Don't have an account? <Link to="/register">Register</Link></p>
       </form>
