@@ -7,13 +7,17 @@ const sendEmail = async ({ email, subject, message }) => {
   try {
     // 1. Create transporter
     const transporter = nodemailer.createTransport({
-      service: 'gmail',
-      auth: {
-        user: process.env.GMAIL_USER,
-        pass: process.env.GMAIL_PASS,
-      },
-    });
+  service: 'gmail',
 
+  auth: {
+    user: process.env.GMAIL_USER,
+    pass: process.env.GMAIL_PASS
+  },
+
+  connectionTimeout: 10000,
+  greetingTimeout: 10000,
+  socketTimeout: 20000
+});
     // 2. Create email options
     const mailOptions = {
       from: `"ShopNest Support" <${process.env.GMAIL_USER}>`,
