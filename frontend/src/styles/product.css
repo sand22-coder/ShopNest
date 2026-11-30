@@ -1111,3 +1111,522 @@
     padding: 10px;
   }
 }
+
+
+/* =====================================
+   SHOP BENEFITS SECTION
+===================================== */
+
+.shop-benefits {
+  width: 100%;
+
+  margin: 70px 0 50px;
+
+  padding: 55px 30px;
+
+  background: #f8fafc;
+
+  border: 1px solid #edf2f7;
+
+  border-radius: 24px;
+
+  box-sizing: border-box;
+}
+
+
+.shop-benefits-heading {
+  text-align: center;
+
+  max-width: 600px;
+
+  margin: 0 auto 38px;
+}
+
+
+.shop-benefits-heading span {
+  display: inline-block;
+
+  margin-bottom: 12px;
+
+  color: #2563eb;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  letter-spacing: 2px;
+}
+
+
+.shop-benefits-heading h2 {
+  margin: 0 0 12px;
+
+  color: #0f172a;
+
+  font-size: 32px;
+
+  font-weight: 800;
+}
+
+
+.shop-benefits-heading p {
+  margin: 0;
+
+  color: #64748b;
+
+  font-size: 15px;
+
+  line-height: 1.7;
+}
+
+
+/* Benefits cards */
+
+.shop-benefits-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 22px;
+
+  max-width: 1100px;
+
+  margin: 0 auto;
+}
+
+
+.shop-benefit-card {
+  padding: 30px 24px;
+
+  background: #ffffff;
+
+  border: 1px solid #e8edf3;
+
+  border-radius: 18px;
+
+  text-align: center;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+
+.shop-benefit-card:hover {
+  transform: translateY(-6px);
+
+  border-color: #bfdbfe;
+
+  box-shadow: 0 15px 35px rgba(15, 23, 42, 0.07);
+}
+
+
+.shop-benefit-icon {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 60px;
+  height: 60px;
+
+  margin: 0 auto 20px;
+
+  background: #eff6ff;
+
+  color: #2563eb;
+
+  border-radius: 18px;
+}
+
+
+.shop-benefit-icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+
+.shop-benefit-card h3 {
+  margin: 0 0 12px;
+
+  color: #0f172a;
+
+  font-size: 18px;
+
+  font-weight: 700;
+}
+
+
+.shop-benefit-card p {
+  margin: 0;
+
+  color: #64748b;
+
+  font-size: 14px;
+
+  line-height: 1.7;
+}
+
+
+/* =====================================
+   BOTTOM PROMOTIONAL BANNER
+===================================== */
+
+.shop-bottom-banner {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 30px;
+
+  width: 100%;
+
+  min-height: 300px;
+
+  margin: 50px 0 35px;
+
+  padding: 45px 55px;
+
+  overflow: hidden;
+
+  background: linear-gradient(
+    120deg,
+    #0f172a,
+    #1e3a8a,
+    #2563eb
+  );
+
+  border-radius: 24px;
+
+  box-sizing: border-box;
+}
+
+
+.shop-bottom-banner-content {
+  position: relative;
+
+  z-index: 2;
+
+  max-width: 550px;
+}
+
+
+.shop-bottom-banner-content > span {
+  display: inline-block;
+
+  margin-bottom: 15px;
+
+  color: #bfdbfe;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  letter-spacing: 2px;
+}
+
+
+.shop-bottom-banner-content h2 {
+  margin: 0 0 15px;
+
+  color: #ffffff;
+
+  font-size: 42px;
+
+  line-height: 1.2;
+
+  font-weight: 500;
+}
+
+
+.shop-bottom-banner-content h2 strong {
+  color: #93c5fd;
+
+  font-weight: 800;
+}
+
+
+.shop-bottom-banner-content p {
+  max-width: 400px;
+
+  margin: 0 0 25px;
+
+  color: #dbeafe;
+
+  font-size: 15px;
+
+  line-height: 1.7;
+}
+
+
+.shop-bottom-banner-content button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  padding: 13px 23px;
+
+  background: #ffffff;
+
+  color: #1d4ed8;
+
+  border: none;
+
+  border-radius: 12px;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+
+.shop-bottom-banner-content button:hover {
+  background: #eff6ff;
+
+  transform: translateY(-2px);
+}
+
+
+.shop-bottom-banner-content button span {
+  font-size: 20px;
+
+  line-height: 1;
+}
+
+
+/* Banner decoration */
+
+.shop-bottom-banner-decoration {
+  position: absolute;
+
+  right: 8%;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 300px;
+  height: 300px;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  border-radius: 50%;
+}
+
+
+.shop-banner-circle {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 210px;
+  height: 210px;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 25px rgba(255, 255, 255, 0.03),
+    0 0 0 50px rgba(255, 255, 255, 0.02);
+}
+
+
+.shop-banner-circle span {
+  color: rgba(255, 255, 255, 0.9);
+
+  font-size: 75px;
+
+  font-weight: 900;
+
+  letter-spacing: -5px;
+}
+
+
+/* =====================================
+   BACK TO TOP
+===================================== */
+
+.shop-back-to-top {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  padding: 10px 0 30px;
+}
+
+
+.shop-back-to-top button {
+  padding: 10px 20px;
+
+  background: transparent;
+
+  color: #64748b;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 30px;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+
+.shop-back-to-top button:hover {
+  background: #eff6ff;
+
+  color: #2563eb;
+
+  border-color: #bfdbfe;
+}
+
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+
+  .shop-benefits {
+    margin: 45px 0 35px;
+
+    padding: 35px 18px;
+
+    border-radius: 18px;
+  }
+
+  .shop-benefits-heading {
+    margin-bottom: 25px;
+  }
+
+  .shop-benefits-heading h2 {
+    font-size: 27px;
+  }
+
+  .shop-benefits-heading p {
+    font-size: 14px;
+  }
+
+  .shop-benefits-grid {
+    grid-template-columns: 1fr;
+
+    gap: 15px;
+  }
+
+  .shop-benefit-card {
+    padding: 25px 20px;
+  }
+
+  .shop-benefit-icon {
+    width: 52px;
+    height: 52px;
+
+    margin-bottom: 15px;
+  }
+
+  .shop-benefit-card h3 {
+    font-size: 17px;
+  }
+
+  .shop-benefit-card p {
+    font-size: 13px;
+  }
+
+  .shop-bottom-banner {
+    min-height: 280px;
+
+    margin: 35px 0 25px;
+
+    padding: 35px 25px;
+
+    border-radius: 18px;
+  }
+
+  .shop-bottom-banner-content h2 {
+    font-size: 34px;
+  }
+
+  .shop-bottom-banner-content p {
+    font-size: 14px;
+  }
+
+  .shop-bottom-banner-decoration {
+    right: -100px;
+
+    width: 220px;
+    height: 220px;
+
+    opacity: 0.5;
+  }
+
+  .shop-banner-circle {
+    width: 150px;
+    height: 150px;
+  }
+
+  .shop-banner-circle span {
+    font-size: 55px;
+  }
+}
+
+
+@media (max-width: 480px) {
+
+  .shop-bottom-banner {
+    padding: 30px 20px;
+  }
+
+  .shop-bottom-banner-content h2 {
+    font-size: 30px;
+  }
+
+  .shop-bottom-banner-content > span {
+    font-size: 10px;
+
+    letter-spacing: 1.5px;
+  }
+
+  .shop-bottom-banner-content button {
+    padding: 12px 18px;
+
+    font-size: 13px;
+  }
+
+  .shop-bottom-banner-decoration {
+    right: -125px;
+
+    opacity: 0.35;
+  }
+
+}
