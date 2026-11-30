@@ -1,4 +1,5 @@
-
+import ProductSkeleton from "../components/ProductSkeleton";
+import { getRecentlyViewed } from "../utils/recentlyViewed";
 import React, { useEffect, useState } from 'react';
 import ProductCard from '../components/ProductCard';
 import '../styles/Home.css';
@@ -7,6 +8,16 @@ const Home = () => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
 
+
+
+  const [recentlyViewed, setRecentlyViewed] = useState([]);
+
+  useEffect(() => {
+    setRecentlyViewed(getRecentlyViewed());
+  }, []);
+
+
+  // Fetch product
  useEffect(() => {
   const fetchProducts = async () => {
     try {
@@ -202,6 +213,110 @@ const saveCategoryScroll = (e) => {
 
 
 
+
+{/* Special Offer Banner */}
+<section className="home-offer-section">
+
+  <div className="home-offer-content">
+
+    <span className="home-offer-tag">
+      🎉 Special Shopping Offer
+    </span>
+
+    <h2>
+      Discover More.
+      <br />
+      Shop More.
+      <br />
+      <span>Save More.</span>
+    </h2>
+
+    <p>
+      Explore amazing products and find something
+      special for yourself.
+    </p>
+
+    <a href="/shop" className="home-offer-btn">
+      Start Shopping →
+    </a>
+
+  </div>
+
+  <div className="home-offer-visual">
+
+    <div className="offer-circle offer-circle-one"></div>
+    <div className="offer-circle offer-circle-two"></div>
+
+    <div className="offer-shopping-icon">
+      🛍️
+    </div>
+
+    <div className="offer-floating-card">
+      ✨ Your Next Favorite Find
+    </div>
+
+  </div>
+
+</section>
+
+
+{/* Why ShopNest */}
+<section className="why-shopnest-section">
+
+  <div className="section-heading">
+    <div>
+      <span className="section-subtitle">
+        Shopping made simple
+      </span>
+
+      <h2>Why ShopNest?</h2>
+    </div>
+  </div>
+
+  <div className="why-shopnest-grid">
+
+    <div className="why-shopnest-card">
+      <div className="why-shopnest-icon">🚚</div>
+      <h3>Fast Delivery</h3>
+      <p>
+        Get your favorite products delivered
+        conveniently to your doorstep.
+      </p>
+    </div>
+
+    <div className="why-shopnest-card">
+      <div className="why-shopnest-icon">🔒</div>
+      <h3>Secure Shopping</h3>
+      <p>
+        Enjoy a safe and reliable shopping
+        experience with ShopNest.
+      </p>
+    </div>
+
+    <div className="why-shopnest-card">
+      <div className="why-shopnest-icon">💎</div>
+      <h3>Quality Products</h3>
+      <p>
+        Discover products selected to make
+        your everyday shopping better.
+      </p>
+    </div>
+
+    <div className="why-shopnest-card">
+      <div className="why-shopnest-icon">💬</div>
+      <h3>Customer Support</h3>
+      <p>
+        We are here to help you with your
+        shopping experience.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+
+
       {/* Featured Products */}
 <section className="featured-section" id="featured-products">
 
@@ -220,10 +335,12 @@ const saveCategoryScroll = (e) => {
   </div>
 
   {loading ? (
-    <div className="products-loading">
-      Loading products...
+    <div className="product-grid">
+      {Array.from({ length: 4 }).map((_, index) => (
+        <ProductSkeleton key={index} />
+      ))}
     </div>
-  ) : (
+    ) : (
     <>
       <div className="product-grid">
         {products.length > 0 ? (
@@ -240,6 +357,31 @@ const saveCategoryScroll = (e) => {
         )}
       </div>
 
+
+
+
+      {recentlyViewed.length > 0 && (
+  <section className="recently-viewed-section">
+    <div className="section-heading">
+      <h2>Recently Viewed</h2>
+      <p>Pick up where you left off</p>
+    </div>
+
+    <div className="products-grid">
+      {recentlyViewed.map((product) => (
+        <ProductCard
+          key={product._id || product.id}
+          product={product}
+        />
+      ))}
+    </div>
+  </section>
+)}
+
+
+
+
+
       {/* View All Products Button */}
       <div className="home-view-all-products">
         <a href="/shop" className="home-view-all-products-btn">
@@ -250,6 +392,160 @@ const saveCategoryScroll = (e) => {
   )}
 
 </section>
+
+
+
+
+
+{/* ShopNest Shopping Experience */}
+<section className="shopping-experience-section">
+
+  <div className="section-heading">
+    <div>
+      <span className="section-subtitle">
+        Your shopping journey
+      </span>
+
+      <h2>Shopping Made Better</h2>
+    </div>
+  </div>
+
+  <div className="shopping-experience-grid">
+
+    <div className="experience-card experience-blue">
+      <div className="experience-card-icon">
+        🛍️
+      </div>
+
+      <span>01</span>
+
+      <h3>Explore More</h3>
+
+      <p>
+        Discover a wide collection of products
+        for your everyday needs.
+      </p>
+
+      <a href="/shop">
+        Explore Collection →
+      </a>
+    </div>
+
+
+    <div className="experience-card experience-purple">
+      <div className="experience-card-icon">
+        💖
+      </div>
+
+      <span>02</span>
+
+      <h3>Find Your Favorites</h3>
+
+      <p>
+        Browse products and find the things
+        you truly love.
+      </p>
+
+      <a href="/shop">
+        Find Products →
+      </a>
+    </div>
+
+
+    <div className="experience-card experience-orange">
+      <div className="experience-card-icon">
+        ✨
+      </div>
+
+      <span>03</span>
+
+      <h3>Enjoy Shopping</h3>
+
+      <p>
+        Make your shopping experience
+        simple, enjoyable and convenient.
+      </p>
+
+      <a href="/shop">
+        Start Shopping →
+      </a>
+    </div>
+
+  </div>
+
+</section>
+
+
+{/* ShopNest Join Banner */}
+<section className="shopnest-join-section">
+
+  <div className="join-banner-content">
+
+    <span className="join-banner-badge">
+      🧡 Welcome to ShopNest
+    </span>
+
+    <h2>
+      Your Next Favorite
+      <br />
+      <span>Thing Is Waiting.</span>
+    </h2>
+
+    <p>
+      Explore our collection and discover
+      something special today.
+    </p>
+
+    <a href="/shop" className="join-banner-button">
+      Explore ShopNest →
+    </a>
+
+  </div>
+
+  <div className="join-banner-visual">
+
+    <div className="join-decoration join-decoration-one"></div>
+    <div className="join-decoration join-decoration-two"></div>
+
+    <div className="join-main-icon">
+      🛒
+    </div>
+
+    <div className="join-floating-icon join-icon-one">
+      🎁
+    </div>
+
+    <div className="join-floating-icon join-icon-two">
+      💝
+    </div>
+
+    <div className="join-floating-icon join-icon-three">
+      ✨
+    </div>
+
+  </div>
+
+</section>
+
+
+
+
+{showBackToTop && (
+  <button
+    className="back-to-top"
+    onClick={() =>
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      })
+    }
+    aria-label="Back to top"
+  >
+    ↑
+  </button>
+)}
+
+
 
     </div>
   );

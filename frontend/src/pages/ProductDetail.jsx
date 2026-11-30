@@ -1,3 +1,5 @@
+
+import { saveRecentlyViewed } from "../utils/recentlyViewed";
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
@@ -14,31 +16,37 @@ const ProductDetail = () => {
 
   const dispatch = useDispatch();
 
-  // Fetch current product
-  useEffect(() => {
-    const fetchProduct = async () => {
-      setLoading(true);
-      setProduct(null);
+// Fetch current product
+useEffect(() => {
+  const fetchProduct = async () => {
+    setLoading(true);
+    setProduct(null);
 
-      try {
-        const res = await fetch(`https://shopnest-backend-399l.onrender.com/api/products/${id}`);
-        const data = await res.json();
+    try {
+      const res = await fetch(
+        `https://shopnest-backend-399l.onrender.com/api/products/${id}`
+      );
 
-        if (res.ok) {
-          setProduct(data);
-        } else {
-          setProduct(null);
-        }
-      } catch (error) {
-        console.error('Product fetch error:', error);
+      const data = await res.json();
+
+      if (res.ok) {
+        setProduct(data);
+
+        // Save product in Recently Viewed
+        saveRecentlyViewed(data);
+      } else {
         setProduct(null);
-      } finally {
-        setLoading(false);
       }
-    };
+    } catch (error) {
+      console.error('Product fetch error:', error);
+      setProduct(null);
+    } finally {
+      setLoading(false);
+    }
+  };
 
-    fetchProduct();
-  }, [id]);
+  fetchProduct();
+}, [id]);
 
   // Fetch related products from same category
   useEffect(() => {

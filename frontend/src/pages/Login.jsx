@@ -1,6 +1,7 @@
 import React, { useState, useContext } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
+import Swal from 'sweetalert2';
 import '../styles/auth.css';
 
 const Login = () => {
@@ -21,12 +22,13 @@ const Login = () => {
         body: JSON.stringify({ email, password })
       });
       const data = await res.json();
-      if (res.ok) {
-        login(data);
-        navigate(data.role === 'superadmin' ? '/admin' : data.role === 'admin' ? '/admin/products' : '/');
-      } else {
-        alert(data.message);
-      }
+      await Swal.fire({
+        icon: 'error',
+        title: 'Login Failed',
+        text: data.message,
+        confirmButtonText: 'Try Again',
+        confirmButtonColor: '#2563eb'
+      });
     } catch (error) {
       console.error(error);
     } finally {
@@ -40,7 +42,7 @@ const Login = () => {
         <h2>Login</h2>
         <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required />
         <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required />
-        <button type="submit" disabled={loading}>
+        <button type="submit" className="btn" disabled={loading}>
         {loading ? (
           <>
             <span className="spinner"></span>

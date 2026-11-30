@@ -1,6 +1,7 @@
 import React, { useState, useContext } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
+import Swal from 'sweetalert2';
 import '../styles/auth.css';
 
 const Register = () => {
@@ -25,13 +26,26 @@ const Register = () => {
 
       const data = await res.json();
 
-      if (res.ok) {
-        alert('Registration Successful! Please check your email for the Welcome OTP.');
-        login(data);
-        navigate('/');
-      } else {
-        alert(data.message);
-      }
+     if (res.ok) {
+  await Swal.fire({
+    icon: 'success',
+    title: 'Registration Successful!',
+    text: 'Your account has been created successfully.',
+    confirmButtonText: 'Continue',
+    confirmButtonColor: '#2563eb'
+  });
+
+  login(data);
+  navigate('/');
+} else {
+  await Swal.fire({
+    icon: 'error',
+    title: 'Registration Failed',
+    text: data.message,
+    confirmButtonText: 'Try Again',
+    confirmButtonColor: '#2563eb'
+  });
+} 
     } catch (error) {
       console.error(error);
     } finally {
