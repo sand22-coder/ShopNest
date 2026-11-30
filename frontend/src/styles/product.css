@@ -92,7 +92,6 @@
   width: 100%;
   max-width: 500px;
   padding: 15px 20px;
-  margin-bottom: 30px;
   background: #18181b;
   border: 1px solid #27272a;
   border-radius: 8px;
@@ -792,7 +791,6 @@
   outline: none;
   box-shadow: none;
 
-  padding: 16px 0;
   background: transparent;
 
   font-size: 15px;
@@ -836,11 +834,11 @@
 
 .shop-product-count {
   font-size: 14px;
-  color: #6b7280;
+  color: #babdc5;
 }
 
 .shop-product-count strong {
-  color: #111827;
+  color: #ffffff;
   font-weight: 700;
 }
 
