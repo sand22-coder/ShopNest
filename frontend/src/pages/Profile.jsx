@@ -142,64 +142,84 @@ const Profile = () => {
   };
 
   // Upload profile image to backend
-  const uploadProfileImage = async (file) => {
+const uploadProfileImage = async (file) => {
+  try {
+    setUploading(true);
+    setError('');
+
+    const formData = new FormData();
+
+    formData.append('profileImage', file);
+
+    const res = await fetch(
+      `${API_URL}/api/users/profile`,
+      {
+        method: 'PUT',
+
+        headers: {
+          Authorization: `Bearer ${user.token}`
+        },
+
+        body: formData
+      }
+    );
+
+    // Read response as text first
+    const responseText = await res.text();
+
+    console.log('Upload Status:', res.status);
+    console.log('Upload Response:', responseText);
+
+    let data;
+
+    // Convert response text into JSON
     try {
-      setUploading(true);
+      data = JSON.parse(responseText);
+    } catch (error) {
+      console.error('Backend returned HTML instead of JSON');
+
+      throw new Error(
+        `Backend se JSON response nahi mila. Status: ${res.status}`
+      );
+    }
+
+    // Check response status
+    if (!res.ok) {
+      throw new Error(
+        data.message || 'Profile image upload failed'
+      );
+    }
+
+    // Get uploaded image URL
+    const imageUrl =
+      data.profileImage ||
+      data.user?.profileImage ||
+      data.image ||
+      '';
+
+    if (imageUrl) {
+      setProfileImage(imageUrl);
+      setPreviewImage('');
       setError('');
 
-      const formData = new FormData();
-
-      formData.append('profileImage', file);
-
-      const res = await fetch(
-        `${API_URL}/api/users/profile`,
-        {
-          method: 'PUT',
-
-          headers: {
-            Authorization: `Bearer ${user.token}`
-          },
-
-          body: formData
-        }
-      );
-
-      const data = await res.json();
-
-      if (!res.ok) {
-        throw new Error(
-          data.message || 'Profile image upload failed'
-        );
-      }
-
-      // Backend should return profileImage URL
-      const imageUrl =
-        data.profileImage ||
-        data.user?.profileImage ||
-        data.image ||
-        '';
-
-      if (imageUrl) {
-        setProfileImage(imageUrl);
-        setPreviewImage('');
-      } else {
-        setError(
-          'Image upload response mein image URL nahi mila.'
-        );
-      }
-
-    } catch (err) {
-      console.error(err);
-
+      console.log('Profile image uploaded successfully');
+    } else {
       setError(
-        err.message ||
-        'Profile image upload nahi ho payi.'
+        'Upload successful, lekin image URL response mein nahi mila.'
       );
-
-    } finally {
-      setUploading(false);
     }
-  };
+
+  } catch (err) {
+    console.error('Profile image upload error:', err);
+
+    setError(
+      err.message || 'Profile image upload nahi ho payi.'
+    );
+
+  } finally {
+    setUploading(false);
+  }
+};
 
   // Copy order ID
   const copyOrderId = async (id) => {
