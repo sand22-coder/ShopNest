@@ -45,7 +45,11 @@ const loginUser = async (req, res) => {
   try {
     const email = String(req.body.email || '').trim().toLowerCase();
     const password = String(req.body.password || '');
-    const user = await User.findOne({ email });
+    console.log('Forgot password request received');
+
+const user = await User.findOne({ email });
+
+console.log('User found in database:', !!user);
 
     if (user && await bcrypt.compare(password, user.password)) {
       return res.json(safeUser(user));
