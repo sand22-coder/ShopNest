@@ -16,7 +16,7 @@ const AdminManagement = () => {
     if (!user?.token) return;
     setLoading(true); setError('');
     try {
-      const res = await fetch('/api/auth/admins', { headers: { Authorization: `Bearer ${user.token}` } });
+      const res = await fetch('https://shopnest-backend-399l.onrender.com/api/auth/admins', { headers: { Authorization: `Bearer ${user.token}` } });
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || 'Could not load Admins');
       setAdmins(Array.isArray(data) ? data : []);
@@ -32,7 +32,7 @@ const AdminManagement = () => {
   const submit = async (e) => {
     e.preventDefault(); setSaving(true); setError('');
     try {
-      const res = await fetch('/api/auth/admins', {
+      const res = await fetch('https://shopnest-backend-399l.onrender.com/api/auth/admins', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${user.token}` },
         body: JSON.stringify(form)
@@ -50,8 +50,9 @@ const AdminManagement = () => {
     if (!window.confirm(`Remove Admin access from ${admin.name}? They will become a normal customer account.`)) return;
     setError('');
     try {
-      const res = await fetch(`/api/auth/admins/${admin._id}`, {
-        method: 'DELETE', headers: { Authorization: `Bearer ${user.token}` }
+      const res = await fetch(`https://shopnest-backend-399l.onrender.com/api/auth/admins/${admin._id}`, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${user.token}` }
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || 'Could not remove Admin');

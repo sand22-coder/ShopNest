@@ -21,7 +21,7 @@ const ProductDetail = () => {
       setProduct(null);
 
       try {
-        const res = await fetch(`/api/products/${id}`);
+        const res = await fetch(`https://shopnest-backend-399l.onrender.com/api/products/${id}`);
         const data = await res.json();
 
         if (res.ok) {
@@ -53,7 +53,7 @@ const ProductDetail = () => {
 
       try {
         const res = await fetch(
-          `/api/products?category=${encodeURIComponent(product.category)}`
+          `https://shopnest-backend-399l.onrender.com/api/products?category=${encodeURIComponent(product.category)}`
         );
 
         const data = await res.json();

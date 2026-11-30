@@ -34,7 +34,7 @@ const EditProduct = () => {
 
     const fetchProduct = async () => {
       try {
-        const res = await fetch(`/api/products/${id}`);
+        const res = await fetch(`https://shopnest-backend-399l.onrender.com/api/products/${id}`);
         const data = await res.json();
 
         if (!res.ok) {
@@ -145,7 +145,7 @@ const EditProduct = () => {
         data.append('image', image);
       }
 
-      const res = await fetch(`/api/products/${id}`, {
+      const res = await fetch(`https://shopnest-backend-399l.onrender.com/api/products/${id}`, {
         method: 'PUT',
         headers: {
           Authorization: `Bearer ${user.token}`

@@ -21,8 +21,8 @@ const Shop = () => {
 
         // Category backend API ko bhejna
         const res = await fetch(
-          `/api/products?category=${encodeURIComponent(category)}`
-        );
+  `https://shopnest-backend-399l.onrender.com/api/products?category=${encodeURIComponent(category)}`
+);
 
         if (!res.ok) {
           throw new Error('Products fetch nahi ho paye');

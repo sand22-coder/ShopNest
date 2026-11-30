@@ -38,7 +38,7 @@ const AdminOrders = () => {
   setError('');
 
   try {
-    const res = await fetch('/api/orders', {
+    const res = await fetch('https://shopnest-backend-399l.onrender.com/api/orders', {
       headers: {
         Authorization: `Bearer ${user.token}`
       }
@@ -79,14 +79,14 @@ useEffect(() => {
     setError('');
 
     try {
-      const res = await fetch(`/api/orders/${id}/status`, {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${user.token}`
-        },
-        body: JSON.stringify({ status })
-      });
+      const res = await fetch(`https://shopnest-backend-399l.onrender.com/api/orders/${id}/status`, {
+  method: 'PUT',
+  headers: {
+    'Content-Type': 'application/json',
+    Authorization: `Bearer ${user.token}`
+  },
+  body: JSON.stringify({ status })
+});
 
       const data = await res.json();
 

@@ -24,7 +24,7 @@ const AdminDashboard = () => {
       setLoading(true);
       setError('');
 
-      const res = await fetch('/api/analytics', {
+      const res = await fetch('https://shopnest-backend-399l.onrender.com/api/analytics', {
         headers: {
           Authorization: `Bearer ${user.token}`
         }

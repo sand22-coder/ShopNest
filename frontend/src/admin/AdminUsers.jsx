@@ -32,7 +32,7 @@ const fetchUsers = useCallback(async () => {
   setError('');
 
   try {
-    const res = await fetch('/api/auth/users', {
+    const res = await fetch('https://shopnest-backend-399l.onrender.com/api/auth/users', {
       headers: {
         Authorization: `Bearer ${user.token}`
       }
@@ -59,7 +59,7 @@ const fetchUsers = useCallback(async () => {
 // Open User Details
 const viewUserDetails = async (userId) => {
   try {
-    const res = await fetch(`/api/auth/users/${userId}`, {
+    const res = await fetch(`https://shopnest-backend-399l.onrender.com/api/auth/users/${userId}`, {
       headers: {
         Authorization: `Bearer ${user.token}`
       }
@@ -93,7 +93,8 @@ const handleDeleteUser = async (userId) => {
   setError('');
 
   try {
-    const res = await fetch(`/api/auth/users/${userId}`, {
+    const res = await fetch(`https://shopnest-backend-399l.onrender.com/api/auth/users/${userId}`, {
+      method: 'DELETE',
       method: 'DELETE',
       headers: {
         Authorization: `Bearer ${user.token}`

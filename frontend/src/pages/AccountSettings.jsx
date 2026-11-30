@@ -44,7 +44,7 @@ const AccountSettings = () => {
     setNameBusy(true);
 
     try {
-      const data = await request('/api/auth/account/name', {
+      const data = await request('https://shopnest-backend-399l.onrender.com/api/auth/account/name', {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -66,7 +66,7 @@ const AccountSettings = () => {
     setEmailBusy(true);
 
     try {
-      const data = await request('/api/auth/account/email/request', {
+      const data = await request('https://shopnest-backend-399l.onrender.com/api/auth/account/email/request', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -104,7 +104,7 @@ const AccountSettings = () => {
     setPasswordBusy(true);
 
     try {
-      const data = await request('/api/auth/account/password', {
+      const data = await request('https://shopnest-backend-399l.onrender.com/api/auth/account/password', {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
