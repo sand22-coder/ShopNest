@@ -17,6 +17,24 @@ const Home = () => {
   }, []);
 
 
+
+    // Back to Top Button
+  const [showBackToTop, setShowBackToTop] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowBackToTop(window.scrollY > 300);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+
+  
   // Fetch product
  useEffect(() => {
   const fetchProducts = async () => {
