@@ -1,0 +1,175 @@
+/* =========================
+   ShopNest Footer
+========================= */
+
+.shopnest-footer {
+  background: #09090b;
+  color: #a1a1aa;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: auto;
+  padding: 55px 20px 20px;
+  font-family: inherit;
+}
+
+/* Main Container */
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Footer Main */
+
+.footer-main {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 50px;
+  padding-bottom: 40px;
+}
+
+/* Brand */
+
+.footer-brand {
+  max-width: 350px;
+}
+
+.footer-logo {
+  display: inline-block;
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  text-decoration: none;
+  margin-bottom: 15px;
+}
+
+.footer-logo span {
+  color: #f97316;
+}
+
+.footer-description {
+  color: #a1a1aa;
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 320px;
+  margin: 0;
+}
+
+/* Links Section */
+
+.footer-links-section h4 {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 5px 0 20px;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.footer-links a {
+  color: #a1a1aa;
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 0.25s ease;
+  width: fit-content;
+}
+
+.footer-links a:hover {
+  color: #f97316;
+}
+
+/* Footer Bottom */
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.footer-bottom p {
+  color: #71717a;
+  font-size: 13px;
+  margin: 0;
+}
+
+.footer-bottom-tagline {
+  text-align: right;
+}
+
+/* =========================
+   Responsive Design
+========================= */
+
+@media (max-width: 768px) {
+  .shopnest-footer {
+    padding: 40px 20px 20px;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px 25px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+    max-width: 100%;
+  }
+
+  .footer-description {
+    max-width: 450px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-bottom-tagline {
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .shopnest-footer {
+    padding: 35px 18px 20px;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 15px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-logo {
+    font-size: 27px;
+  }
+
+  .footer-links-section h4 {
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+
+  .footer-links {
+    gap: 12px;
+  }
+
+  .footer-links a {
+    font-size: 13px;
+  }
+
+  .footer-bottom p {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+}

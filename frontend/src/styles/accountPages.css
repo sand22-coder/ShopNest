@@ -1,0 +1,17 @@
+ .account-page{max-width:850px;margin:0 auto;padding:38px 20px 70px;color:#111827}
+.account-page-header{margin-bottom:24px}.account-page-header>span,.account-kicker{font-size:11px;letter-spacing:1.4px;font-weight:800;color:#ea580c;background:#fff7ed;padding:7px 10px;border-radius:999px;display:inline-block}
+.account-page-header h1{font-size:34px;margin:14px 0 8px}.account-page-header p{color:#6b7280;margin:0}
+.account-panel{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:24px;margin:18px 0;box-shadow:0 8px 28px rgba(15,23,42,.04)}
+.account-panel h2{margin:0 0 7px;font-size:21px;color:#111827}.account-help{color:#6b7280;font-size:13px;line-height:1.6;margin:0 0 18px}
+.account-panel form{display:grid;gap:15px}.account-panel label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:700;color:#374151}
+.account-panel input{box-sizing:border-box;width:100%;border:1px solid #d1d5db;border-radius:10px;padding:12px 13px;font-size:14px;background:#fff;color:#111827;outline:none}
+.account-panel input:focus{border-color:#f97316;box-shadow:0 0 0 3px rgba(249,115,22,.12)}
+.account-panel input[readonly]{background:#f9fafb;color:#6b7280}
+.account-panel button{border:0;border-radius:10px;background:#f97316;color:#fff;padding:12px 18px;font-weight:800;cursor:pointer;justify-self:start}
+.account-panel button:disabled{opacity:.6;cursor:not-allowed}
+.account-auth-page{max-width:520px;min-height:55vh;display:flex;align-items:center}
+.account-auth-panel{width:100%;padding:30px}.account-auth-panel h1{margin:14px 0 8px;font-size:30px}
+.account-success,.account-error{font-size:13px;line-height:1.5;margin-top:16px;padding:12px;border-radius:9px}
+.account-success{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}.account-error{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+.account-back{text-align:center;margin:18px 0 0;font-size:13px}.account-back a{color:#ea580c;font-weight:700;text-decoration:none}
+@media(max-width:520px){.account-page{padding:25px 14px 50px}.account-panel{padding:18px}.account-auth-panel{padding:22px}.account-page-header h1{font-size:28px}}

@@ -1,0 +1,287 @@
+/* Admin Orders Page */
+
+.admin-orders-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #18181b;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  color: #fafafa;
+}
+
+/* Header */
+
+.admin-orders-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.admin-orders-header h2 {
+  color: #f97316;
+  margin: 0 0 8px;
+  font-size: 26px;
+}
+
+.admin-orders-header p {
+  color: #a1a1aa;
+  margin: 0;
+  font-size: 14px;
+}
+
+.orders-refresh-button {
+  padding: 10px 16px;
+  background: #f97316;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.orders-refresh-button:hover {
+  background: #ea580c;
+}
+
+.orders-refresh-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Summary Cards */
+
+.orders-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.orders-summary-card {
+  background: #09090b;
+  border: 1px solid #27272a;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.orders-summary-card span {
+  color: #a1a1aa;
+  font-size: 14px;
+}
+
+.orders-summary-card h3 {
+  color: #fafafa;
+  font-size: 28px;
+  margin: 10px 0 0;
+}
+
+.pending-card h3 {
+  color: #fbbf24;
+}
+
+.shipped-card h3 {
+  color: #60a5fa;
+}
+
+.delivered-card h3 {
+  color: #4ade80;
+}
+
+/* Search and Filter */
+
+.orders-toolbar {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.orders-search-input,
+.orders-status-filter {
+  padding: 12px 14px;
+  background: #09090b;
+  color: #fff;
+  border: 1px solid #27272a;
+  border-radius: 6px;
+  outline: none;
+  font-size: 14px;
+}
+
+.orders-search-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.orders-search-input:focus,
+.orders-status-filter:focus {
+  border-color: #f97316;
+}
+
+.orders-status-filter {
+  min-width: 160px;
+}
+
+/* Error */
+
+.orders-error-message {
+  padding: 12px 15px;
+  margin-bottom: 20px;
+  color: #fca5a5;
+  background: rgba(220, 38, 38, 0.12);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  border-radius: 6px;
+}
+
+/* Table */
+
+.orders-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #27272a;
+  border-radius: 8px;
+}
+
+.admin-orders-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+}
+
+.admin-orders-table thead {
+  background: #09090b;
+}
+
+.admin-orders-table th {
+  padding: 16px;
+  text-align: left;
+  color: #a1a1aa;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.admin-orders-table td {
+  padding: 16px;
+  border-top: 1px solid #27272a;
+  font-size: 14px;
+}
+
+.admin-orders-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.orders-id {
+  color: #f97316;
+  font-weight: 600;
+}
+
+.orders-amount {
+  color: #4ade80;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Status Select */
+
+.orders-status-select {
+  padding: 8px 10px;
+  background: #09090b;
+  color: #fff;
+  border: 1px solid #3f3f46;
+  border-radius: 6px;
+  outline: none;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.orders-status-select.pending {
+  border-color: #fbbf24;
+}
+
+.orders-status-select.shipped {
+  border-color: #60a5fa;
+}
+
+.orders-status-select.delivered {
+  border-color: #4ade80;
+}
+
+.orders-status-select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.orders-updating-text {
+  display: block;
+  margin-top: 5px;
+  color: #a1a1aa;
+  font-size: 11px;
+}
+
+/* Empty and Loading */
+
+.orders-table-message {
+  text-align: center !important;
+  padding: 40px 15px !important;
+  color: #a1a1aa;
+}
+
+/* Footer */
+
+.orders-table-footer {
+  margin-top: 15px;
+  text-align: right;
+  color: #a1a1aa;
+  font-size: 13px;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .orders-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-orders-container {
+    padding: 20px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .admin-orders-container {
+    margin: 20px 10px;
+    padding: 15px;
+  }
+
+  .admin-orders-header {
+    align-items: flex-start;
+  }
+
+  .admin-orders-header h2 {
+    font-size: 22px;
+  }
+
+  .orders-toolbar {
+    flex-direction: column;
+  }
+
+  .orders-status-filter {
+    width: 100%;
+  }
+
+  .orders-summary-card {
+    padding: 15px;
+  }
+
+  .orders-summary-card h3 {
+    font-size: 24px;
+  }
+
+  .orders-table-footer {
+    text-align: left;
+  }
+}
