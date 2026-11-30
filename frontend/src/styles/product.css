@@ -2063,3 +2063,441 @@
   }
 
 }
+
+
+/* =========================================
+   SHOP STICKY CONTROLS - DARK THEME FIX
+========================================= */
+
+.shop-sticky-controls {
+  position: sticky;
+  top: var(--shop-sticky-top, 75px);
+
+  z-index: 100;
+
+  width: 100%;
+  padding: 16px 20px 14px;
+
+  background: #0b1220 !important;
+
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 18px;
+
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================
+   CATEGORY BUTTONS
+========================================= */
+
+.shop-sticky-controls .shop-categories {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  width: 100%;
+  margin: 0 0 16px;
+  padding: 0 0 4px;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  scrollbar-width: none;
+}
+
+.shop-sticky-controls .shop-categories::-webkit-scrollbar {
+  display: none;
+}
+
+.shop-sticky-controls .shop-category-btn {
+  flex: 0 0 auto;
+
+  padding: 9px 17px;
+
+  border: 1px solid #273449;
+  border-radius: 30px;
+
+  background: #151f30;
+  color: #cbd5e1;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.shop-sticky-controls .shop-category-btn:hover {
+  background: #1e293b;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+.shop-sticky-controls .shop-category-btn.active {
+  background: #2563eb;
+  border-color: #2563eb;
+
+  color: #ffffff;
+
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+}
+
+
+/* =========================================
+   SEARCH BOX - COMPACT DESIGN
+========================================= */
+
+.shop-sticky-controls .search-box-wrapper {
+  display: block !important;
+
+  width: 100%;
+  max-width: 520px;
+
+  height: auto;
+  max-height: none;
+
+  margin: 0 0 15px;
+
+  opacity: 1;
+  visibility: visible;
+
+  overflow: visible;
+
+  transform: none;
+}
+
+
+.shop-sticky-controls .shop-search-inner {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  width: 100%;
+  height: 50px;
+  min-height: 50px;
+
+  padding: 0 15px;
+
+  background: #111c2d !important;
+
+  border: 1px solid #2a394f;
+  border-radius: 13px;
+
+  box-sizing: border-box;
+
+  transition: 0.2s ease;
+}
+
+
+.shop-sticky-controls .shop-search-inner:focus-within {
+  background: #121f33 !important;
+
+  border-color: #3b82f6;
+
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+
+.shop-sticky-controls .shop-search-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 22px;
+
+  width: 22px;
+  height: 22px;
+
+  color: #94a3b8;
+}
+
+
+/* Search input ki height aur padding forcefully reset */
+
+.shop-sticky-controls .search-bar {
+  display: block !important;
+
+  flex: 1 1 auto !important;
+
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+
+  height: 48px !important;
+  min-height: 0 !important;
+  max-height: 48px !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  border: none !important;
+  border-radius: 0 !important;
+
+  outline: none !important;
+  box-shadow: none !important;
+
+  background: transparent !important;
+
+  color: #f1f5f9 !important;
+
+  font-size: 14px !important;
+  line-height: normal !important;
+
+  box-sizing: border-box !important;
+}
+
+
+.shop-sticky-controls .search-bar::placeholder {
+  color: #7f91aa !important;
+  opacity: 1;
+}
+
+
+/* Browser ka default search clear icon hide */
+
+.shop-sticky-controls .search-bar::-webkit-search-cancel-button {
+  display: none;
+}
+
+
+/* Clear search button */
+
+.shop-sticky-controls .shop-search-clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 26px;
+
+  width: 26px;
+  height: 26px;
+
+  margin: 0;
+  padding: 0;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #26354a;
+  color: #cbd5e1;
+
+  font-size: 20px;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+.shop-sticky-controls .shop-search-clear:hover {
+  background: #33465f;
+  color: #ffffff;
+}
+
+
+/* =========================================
+   PRODUCT COUNT + SORT
+========================================= */
+
+.shop-sticky-controls .shop-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  width: 100%;
+  margin: 0;
+  padding: 0;
+
+  background: transparent !important;
+  border: none !important;
+}
+
+
+.shop-sticky-controls .shop-product-count {
+  color: #94a3b8;
+
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.shop-sticky-controls .shop-product-count strong {
+  color: #f1f5f9;
+  font-weight: 700;
+}
+
+
+/* Sort section */
+
+.shop-sticky-controls .shop-sort {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  flex: 0 0 auto;
+}
+
+.shop-sticky-controls .shop-sort label {
+  color: #94a3b8;
+
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+
+.shop-sticky-controls .shop-sort select {
+  width: auto;
+  max-width: 190px;
+
+  height: 40px;
+  min-height: 40px;
+
+  margin: 0;
+  padding: 0 32px 0 13px;
+
+  background-color: #151f30 !important;
+  color: #e2e8f0 !important;
+
+  border: 1px solid #2a394f !important;
+  border-radius: 10px;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  outline: none;
+  box-shadow: none;
+
+  cursor: pointer;
+}
+
+.shop-sticky-controls .shop-sort select:focus {
+  border-color: #3b82f6 !important;
+}
+
+.shop-sticky-controls .shop-sort select option {
+  background: #111c2d;
+  color: #f1f5f9;
+}
+
+
+/* =========================================
+   BENEFITS SECTION - DARK THEME
+========================================= */
+
+.shop-benefits {
+  background: #0d1524 !important;
+
+  border: 1px solid #1e293b !important;
+
+  color: #f1f5f9;
+}
+
+.shop-benefits-heading h2 {
+  color: #f8fafc !important;
+}
+
+.shop-benefits-heading p {
+  color: #94a3b8 !important;
+}
+
+.shop-benefit-card {
+  background: #111c2d !important;
+
+  border: 1px solid #263449 !important;
+}
+
+.shop-benefit-card h3 {
+  color: #f1f5f9 !important;
+}
+
+.shop-benefit-card p {
+  color: #94a3b8 !important;
+}
+
+.shop-benefit-icon {
+  background: #172b49 !important;
+  color: #60a5fa !important;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .shop-sticky-controls {
+    top: var(--shop-sticky-top, 60px);
+
+    padding: 12px 12px 11px;
+
+    border-radius: 14px;
+  }
+
+  .shop-sticky-controls .shop-categories {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .shop-sticky-controls .shop-category-btn {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+
+  .shop-sticky-controls .search-box-wrapper {
+    max-width: 100%;
+    margin-bottom: 12px;
+  }
+
+  .shop-sticky-controls .shop-search-inner {
+    height: 46px;
+    min-height: 46px;
+
+    padding: 0 12px;
+
+    border-radius: 11px;
+  }
+
+  .shop-sticky-controls .search-bar {
+    height: 44px !important;
+    max-height: 44px !important;
+
+    font-size: 13px !important;
+  }
+
+  .shop-sticky-controls .shop-toolbar {
+    gap: 8px;
+  }
+
+  .shop-sticky-controls .shop-product-count {
+    font-size: 11px;
+  }
+
+  .shop-sticky-controls .shop-sort {
+    gap: 5px;
+  }
+
+  .shop-sticky-controls .shop-sort label {
+    font-size: 11px;
+  }
+
+  .shop-sticky-controls .shop-sort select {
+    max-width: 135px;
+
+    height: 34px;
+    min-height: 34px;
+
+    padding: 0 22px 0 8px;
+
+    font-size: 11px;
+  }
+
+}
