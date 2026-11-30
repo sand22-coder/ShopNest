@@ -20,7 +20,15 @@ router.post('/login', loginUser);
 router.post('/setup-superadmin', setupLimiter, setupSuperAdmin);
 
 // Password recovery is available to every role, including customers.
-router.post('/forgot-password', resetLimiter, forgotPassword);
+router.post(
+  '/forgot-password',
+  (req, res, next) => {
+    console.log("🔥 FORGOT PASSWORD ROUTE HIT");
+    next();
+  },
+  resetLimiter,
+  forgotPassword
+);
 router.post('/reset-password', resetLimiter, resetPassword);
 
 // Verify new email from the emailed link.
