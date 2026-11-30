@@ -1,95 +1,713 @@
-import React, { useEffect, useState, useContext } from 'react';
+import React, {
+  useEffect,
+  useState,
+  useContext,
+  useRef
+} from 'react';
+
 import { AuthContext } from '../context/AuthContext';
-import { useNavigate, Link } from 'react-router-dom';
+
+import {
+  useNavigate,
+  Link,
+  useLocation
+} from 'react-router-dom';
+
+import '../styles/profile.css';
+
+const API_URL = 'https://shopnest-backend-399l.onrender.com';
 
 const Profile = () => {
   const { user, logout } = useContext(AuthContext);
+
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const fileInputRef = useRef(null);
+
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  const [uploading, setUploading] = useState(false);
+
+  const [profileImage, setProfileImage] = useState(
+    user?.profileImage || ''
+  );
+
+  const [previewImage, setPreviewImage] = useState('');
+
+  const [error, setError] = useState('');
+
+  // Page top se start
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: 'instant'
+    });
+  }, [location.pathname]);
+
+  // User login check
   useEffect(() => {
     if (!user) {
       navigate('/login');
-      return;
     }
+  }, [user, navigate]);
+
+  // Fetch user orders
+  useEffect(() => {
+    if (!user?.token) return;
+
     const fetchMyOrders = async () => {
       try {
-        const res = await fetch('https://shopnest-backend-399l.onrender.com/api/orders/myorders', {
-          headers: { Authorization: `Bearer ${user.token}` }
-        });
-        const data = await res.json();
-        if (res.ok) {
-          setOrders(Array.isArray(data) ? data : []);
-        } else {
-          // Token obsolete or 401: clear and bounce
-          if (res.status === 401) {
-             logout();
-             navigate('/login');
+        setLoading(true);
+        setError('');
+
+        const res = await fetch(
+          `${API_URL}/api/orders/myorders`,
+          {
+            headers: {
+              Authorization: `Bearer ${user.token}`
+            }
           }
-          setOrders([]);
+        );
+
+        const data = await res.json();
+
+        if (res.status === 401) {
+          logout();
+          navigate('/login');
+          return;
         }
-      } catch (error) {
-        console.error(error);
+
+        if (!res.ok) {
+          throw new Error(
+            data.message || 'Unable to fetch orders'
+          );
+        }
+
+        setOrders(
+          Array.isArray(data)
+            ? data
+            : Array.isArray(data.orders)
+              ? data.orders
+              : []
+        );
+
+      } catch (err) {
+        console.error(err);
+        setError('Orders load nahi ho paye. Please try again.');
       } finally {
         setLoading(false);
       }
     };
-    fetchMyOrders();
-  }, [user, navigate]);
 
+    fetchMyOrders();
+
+  }, [user?.token, logout, navigate]);
+
+  // Logout
   const handleLogout = () => {
     logout();
     navigate('/login');
   };
 
-  const containerStyle = { maxWidth: '1000px', margin: '40px auto', padding: '30px', background: '#18181b', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.05)', color: '#fafafa' };
-  const badgeStyle = { background: 'rgba(249,115,22,0.1)', color: '#f97316', padding: '6px 12px', borderRadius: '8px', fontSize: '0.9rem', fontWeight: 'bold', display: 'inline-block' };
+  // Profile image select
+  const handleImageSelect = (event) => {
+    const file = event.target.files?.[0];
+
+    if (!file) return;
+
+    // Image type validation
+    if (!file.type.startsWith('image/')) {
+      setError('Please select a valid image.');
+      return;
+    }
+
+    // 2 MB size limit
+    if (file.size > 2 * 1024 * 1024) {
+      setError('Profile image 2 MB se chhoti honi chahiye.');
+      return;
+    }
+
+    setError('');
+
+    // Preview
+    const imageUrl = URL.createObjectURL(file);
+
+    setPreviewImage(imageUrl);
+
+    // Upload to backend
+    uploadProfileImage(file);
+  };
+
+  // Upload profile image to backend
+  const uploadProfileImage = async (file) => {
+    try {
+      setUploading(true);
+      setError('');
+
+      const formData = new FormData();
+
+      formData.append('profileImage', file);
+
+      const res = await fetch(
+        `${API_URL}/api/users/profile`,
+        {
+          method: 'PUT',
+
+          headers: {
+            Authorization: `Bearer ${user.token}`
+          },
+
+          body: formData
+        }
+      );
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(
+          data.message || 'Profile image upload failed'
+        );
+      }
+
+      // Backend should return profileImage URL
+      const imageUrl =
+        data.profileImage ||
+        data.user?.profileImage ||
+        data.image ||
+        '';
+
+      if (imageUrl) {
+        setProfileImage(imageUrl);
+        setPreviewImage('');
+      } else {
+        setError(
+          'Image upload response mein image URL nahi mila.'
+        );
+      }
+
+    } catch (err) {
+      console.error(err);
+
+      setError(
+        err.message ||
+        'Profile image upload nahi ho payi.'
+      );
+
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  // Copy order ID
+  const copyOrderId = async (id) => {
+    try {
+      await navigator.clipboard.writeText(id);
+    } catch (err) {
+      console.error('Copy failed:', err);
+    }
+  };
+
+  // Price format
+  const formatPrice = (price) => {
+    return Number(price || 0).toLocaleString('en-IN', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+  };
+
+  // Date format
+  const formatDate = (date) => {
+    if (!date) return 'N/A';
+
+    return new Date(date).toLocaleDateString('en-IN', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric'
+    });
+  };
+
+  // Order statistics
+  const totalOrders = orders.length;
+
+  const deliveredOrders = orders.filter(
+    (order) =>
+      String(order.status || '').toLowerCase() === 'delivered'
+  ).length;
+
+  const totalSpent = orders.reduce(
+    (total, order) =>
+      total + Number(order.totalAmount || 0),
+    0
+  );
+
+  // Status class
+  const getStatusClass = (status) => {
+    const normalizedStatus = String(status || '')
+      .toLowerCase()
+      .replace(/\s+/g, '-');
+
+    return `profile-status profile-status-${normalizedStatus}`;
+  };
 
   if (!user) return null;
 
+  const currentImage =
+    previewImage ||
+    profileImage ||
+    user.profileImage ||
+    '';
+
   return (
-    <div style={containerStyle}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '30px', marginBottom: '30px' }}>
-        <div>
-          <h2 style={{ color: '#fff', fontSize: '2.2rem', marginBottom: '10px' }}>My Profile</h2>
-          <p style={{ color: '#a1a1aa', fontSize: '1.2rem', marginBottom: '5px' }}><strong>Name:</strong> {user.name}</p>
-          <p style={{ color: '#a1a1aa', fontSize: '1.2rem', marginBottom: '15px' }}><strong>Email:</strong> {user.email}</p>
-          <span style={badgeStyle}>Account Type: {user.role.toUpperCase()}</span>
+    <div className="profile-page">
+
+      <div className="profile-container">
+
+        {/* =================================
+            PROFILE HEADER
+        ================================= */}
+
+        <section className="profile-hero">
+
+          <div className="profile-hero-content">
+
+            <span className="profile-eyebrow">
+              MY ACCOUNT
+            </span>
+
+            <h1>
+              Welcome back,
+              <span> {user.name || 'Shopper'}!</span>
+            </h1>
+
+            <p>
+              Manage your account, track orders and
+              keep your profile up to date.
+            </p>
+
+          </div>
+
+          <div className="profile-hero-icon">
+            👤
+          </div>
+
+        </section>
+
+
+        {/* =================================
+            PROFILE INFORMATION
+        ================================= */}
+
+        <section className="profile-main-card">
+
+          <div className="profile-card-heading">
+
+            <div>
+              <h2>Personal Information</h2>
+
+              <p>
+                Your account details
+              </p>
+            </div>
+
+            <span className="profile-account-badge">
+              {user.role || 'CUSTOMER'}
+            </span>
+
+          </div>
+
+
+          <div className="profile-user-content">
+
+            {/* Profile Photo */}
+            <div className="profile-photo-section">
+
+              <div className="profile-photo-wrapper">
+
+                {currentImage ? (
+
+                  <img
+                    src={currentImage}
+                    alt="Profile"
+                    className="profile-photo"
+                  />
+
+                ) : (
+
+                  <div className="profile-photo-placeholder">
+                    {(user.name || 'U')
+                      .charAt(0)
+                      .toUpperCase()}
+                  </div>
+
+                )}
+
+                <button
+                  type="button"
+                  className="profile-photo-edit"
+                  onClick={() =>
+                    fileInputRef.current?.click()
+                  }
+                  disabled={uploading}
+                  aria-label="Change profile photo"
+                >
+                  📷
+                </button>
+
+              </div>
+
+
+              <input
+                type="file"
+                ref={fileInputRef}
+                accept="image/*"
+                onChange={handleImageSelect}
+                hidden
+              />
+
+
+              <h3>
+                {user.name || 'User'}
+              </h3>
+
+              <p>
+                {uploading
+                  ? 'Uploading photo...'
+                  : 'Click camera to change photo'}
+              </p>
+
+              <span className="profile-photo-hint">
+                JPG, PNG · Max 2 MB
+              </span>
+
+            </div>
+
+
+            {/* User Details */}
+            <div className="profile-details-grid">
+
+              <div className="profile-detail-item">
+
+                <span>Full Name</span>
+
+                <strong>
+                  {user.name || 'Not available'}
+                </strong>
+
+              </div>
+
+
+              <div className="profile-detail-item">
+
+                <span>Email Address</span>
+
+                <strong>
+                  {user.email || 'Not available'}
+                </strong>
+
+              </div>
+
+
+              <div className="profile-detail-item">
+
+                <span>Account Type</span>
+
+                <strong className="profile-role-text">
+                  {user.role || 'Customer'}
+                </strong>
+
+              </div>
+
+
+              <div className="profile-detail-item">
+
+                <span>Account Status</span>
+
+                <strong className="profile-active-text">
+                  ● Active
+                </strong>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        {/* Error message */}
+        {error && (
+
+          <div className="profile-error">
+            {error}
+          </div>
+
+        )}
+
+
+        {/* =================================
+            ORDER STATISTICS
+        ================================= */}
+
+        <section className="profile-stats-grid">
+
+          <div className="profile-stat-card">
+
+            <div className="profile-stat-icon">
+              📦
+            </div>
+
+            <div>
+              <span>Total Orders</span>
+
+              <strong>
+                {loading ? '...' : totalOrders}
+              </strong>
+            </div>
+
+          </div>
+
+
+          <div className="profile-stat-card">
+
+            <div className="profile-stat-icon">
+              🚚
+            </div>
+
+            <div>
+              <span>Delivered</span>
+
+              <strong>
+                {loading ? '...' : deliveredOrders}
+              </strong>
+            </div>
+
+          </div>
+
+
+          <div className="profile-stat-card">
+
+            <div className="profile-stat-icon">
+              💰
+            </div>
+
+            <div>
+              <span>Total Spent</span>
+
+              <strong>
+                {loading
+                  ? '...'
+                  : `₹${formatPrice(totalSpent)}`}
+              </strong>
+            </div>
+
+          </div>
+
+        </section>
+
+
+        {/* =================================
+            ORDER HISTORY
+        ================================= */}
+
+        <section className="profile-orders-section">
+
+          <div className="profile-orders-heading">
+
+            <div>
+              <span className="profile-eyebrow">
+                YOUR PURCHASES
+              </span>
+
+              <h2>Order History</h2>
+
+              <p>
+                Keep track of your recent purchases.
+              </p>
+            </div>
+
+            <Link
+              to="/shop"
+              className="profile-shop-link"
+            >
+              Continue Shopping →
+            </Link>
+
+          </div>
+
+
+          {/* Loading */}
+          {loading ? (
+
+            <div className="profile-loading">
+
+              <div className="profile-spinner"></div>
+
+              <p>Fetching your orders...</p>
+
+            </div>
+
+          ) : orders.length === 0 ? (
+
+            /* Empty Orders */
+            <div className="profile-empty-orders">
+
+              <div className="profile-empty-icon">
+                🛍️
+              </div>
+
+              <h3>No orders yet</h3>
+
+              <p>
+                Your order history will appear here
+                after you place your first order.
+              </p>
+
+              <Link
+                to="/shop"
+                className="profile-empty-button"
+              >
+                Start Shopping →
+              </Link>
+
+            </div>
+
+          ) : (
+
+            /* Orders List */
+            <div className="profile-orders-list">
+
+              {orders.map((order) => (
+
+                <article
+                  key={order._id}
+                  className="profile-order-card"
+                >
+
+                  <div className="profile-order-top">
+
+                    <div className="profile-order-icon">
+                      📦
+                    </div>
+
+                    <div className="profile-order-info">
+
+                      <span>Order ID</span>
+
+                      <div className="profile-order-id-row">
+
+                        <strong>
+                          {order._id}
+                        </strong>
+
+                        <button
+                          type="button"
+                          onClick={() =>
+                            copyOrderId(order._id)
+                          }
+                          title="Copy Order ID"
+                        >
+                          Copy
+                        </button>
+
+                      </div>
+
+                    </div>
+
+                    <span
+                      className={getStatusClass(order.status)}
+                    >
+                      {order.status || 'Pending'}
+                    </span>
+
+                  </div>
+
+
+                  <div className="profile-order-bottom">
+
+                    <div className="profile-order-date">
+
+                      <span>Order Date</span>
+
+                      <strong>
+                        {formatDate(order.createdAt)}
+                      </strong>
+
+                    </div>
+
+
+                    <div className="profile-order-total">
+
+                      <span>Order Total</span>
+
+                      <strong>
+                        ₹{formatPrice(order.totalAmount)}
+                      </strong>
+
+                    </div>
+
+                  </div>
+
+                </article>
+
+              ))}
+
+            </div>
+
+          )}
+
+        </section>
+
+
+        {/* =================================
+            ACCOUNT HELP
+        ================================= */}
+
+        <section className="profile-help-section">
+
+          <div className="profile-help-icon">
+            💬
+          </div>
+
+          <div className="profile-help-content">
+
+            <h3>Need help with your account?</h3>
+
+            <p>
+              If you have any questions about your orders
+              or account, feel free to contact us.
+            </p>
+
+          </div>
+
+          <Link
+            to="/shop"
+            className="profile-help-button"
+          >
+            Explore Shop
+          </Link>
+
+        </section>
+
+
+        {/* Logout */}
+        <div className="profile-logout-area">
+
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="profile-logout-button"
+          >
+            Logout from Account
+          </button>
+
         </div>
-        <button onClick={handleLogout} className="btn" style={{ background: '#ef4444', boxShadow: 'none' }}>Logout</button>
+
       </div>
 
-      <h3 style={{ color: '#f97316', marginBottom: '20px', fontSize: '1.5rem' }}>Order History</h3>
-      {loading ? (
-        <p style={{ color: '#a1a1aa' }}>Fetching your orders...</p>
-      ) : orders.length === 0 ? (
-        <div style={{ background: '#09090b', padding: '30px', borderRadius: '8px', textAlign: 'center', border: '1px solid #27272a' }}>
-          <p style={{ color: '#a1a1aa', marginBottom: '15px' }}>You haven't placed any orders yet.</p>
-          <Link to="/shop" className="btn">Start Shopping</Link>
-        </div>
-      ) : (
-        <div style={{ display: 'grid', gap: '20px' }}>
-          {orders.map(order => (
-            <div key={order._id} style={{ background: '#09090b', padding: '20px', borderRadius: '12px', border: '1px solid #27272a', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '20px' }}>
-              <div>
-                <p style={{ color: '#a1a1aa', fontSize: '0.9rem', marginBottom: '5px' }}>Order ID: <span style={{ color: '#fff' }}>{order._id}</span></p>
-                <p style={{ color: '#a1a1aa', fontSize: '0.9rem', marginBottom: '5px' }}>Placed On: <span style={{ color: '#fff' }}>{new Date(order.createdAt).toLocaleDateString()}</span></p>
-                <p style={{ color: '#a1a1aa', fontSize: '0.9rem' }}>Total: <strong style={{ color: '#10b981' }}>₹{order.totalAmount.toFixed(2)}</strong></p>
-              </div>
-              <div>
-                <span style={{ 
-                  background: order.status === 'Delivered' ? 'rgba(16,185,129,0.1)' : order.status === 'Shipped' ? 'rgba(59,130,246,0.1)' : 'rgba(245,158,11,0.1)', 
-                  color: order.status === 'Delivered' ? '#10b981' : order.status === 'Shipped' ? '#3b82f6' : '#f59e0b',
-                  padding: '8px 16px', borderRadius: '20px', fontWeight: 'bold' 
-                }}>
-                  {order.status}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
     </div>
   );
 };

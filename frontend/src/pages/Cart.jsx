@@ -390,6 +390,102 @@ const Cart = () => {
 
       </div>
 
+
+      {/* =================================
+    SHOPPING BENEFITS SECTION
+================================= */}
+
+<section className="cart-benefits">
+
+  <div className="cart-benefits-heading">
+
+    <span>SHOP WITH CONFIDENCE</span>
+
+    <h2>
+      Why Shop With <span>ShopNest?</span>
+    </h2>
+
+    <p>
+      We make your shopping experience simple,
+      convenient and enjoyable.
+    </p>
+
+  </div>
+
+
+  <div className="cart-benefits-grid">
+
+    {/* Benefit 1 */}
+    <div className="cart-benefit-card">
+
+      <div className="cart-benefit-icon">
+        🔒
+      </div>
+
+      <h3>Secure Shopping</h3>
+
+      <p>
+        Shop with confidence and enjoy a
+        safe shopping experience.
+      </p>
+
+    </div>
+
+
+    {/* Benefit 2 */}
+    <div className="cart-benefit-card">
+
+      <div className="cart-benefit-icon">
+        ⚡
+      </div>
+
+      <h3>Easy Checkout</h3>
+
+      <p>
+        A simple checkout process to help
+        you complete your order easily.
+      </p>
+
+    </div>
+
+
+    {/* Benefit 3 */}
+    <div className="cart-benefit-card">
+
+      <div className="cart-benefit-icon">
+        🛍️
+      </div>
+
+      <h3>Quality Products</h3>
+
+      <p>
+        Explore a variety of products
+        for your everyday needs.
+      </p>
+
+    </div>
+
+
+    {/* Benefit 4 */}
+    <div className="cart-benefit-card">
+
+      <div className="cart-benefit-icon">
+        💬
+      </div>
+
+      <h3>Customer Support</h3>
+
+      <p>
+        Need help with your shopping?
+        We're here to assist you.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
     </div>
   );
 };
