@@ -12,29 +12,73 @@ const Login = () => {
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    setLoading(true);
-    try {
-      const res = await fetch('https://shopnest-backend-399l.onrender.com/api/auth/login', {
+  setLoading(true);
+
+  try {
+    const res = await fetch(
+      'https://shopnest-backend-399l.onrender.com/api/auth/login',
+      {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json'
+        },
         body: JSON.stringify({ email, password })
-      });
-      const data = await res.json();
+      }
+    );
+
+    const data = await res.json();
+
+    // Login failed
+    if (!res.ok || !data.token) {
       await Swal.fire({
         icon: 'error',
-        title: 'Login Failed',
-        text: data.message,
+        title: 'Oops! Something went wrong',
+        text: 'We couldn’t sign you in. Please check your connection and try again.',
         confirmButtonText: 'Try Again',
-        confirmButtonColor: '#2563eb'
-      });
-    } catch (error) {
-      console.error(error);
-    } finally {
-    setLoading(false);
+        confirmButtonColor: '#2563eb',
+        background: '#ffffff',
+        color: '#1e293b',
+        backdrop: 'rgba(15, 23, 42, 0.45)',
+        customClass: {
+        popup: 'modern-swal-popup',
+        title: 'modern-swal-title',
+        confirmButton: 'modern-swal-button'
+      }
+    });
+
+      return;
     }
-  };
+
+    // Save user and token in AuthContext
+    await login(data);
+
+    // Login successful
+    await Swal.fire({
+      icon: 'success',
+      title: 'Login Successful',
+      text: `Welcome ${data.name}!`,
+      confirmButtonColor: '#2563eb'
+    });
+
+    // Redirect after login
+    navigate('/');
+
+  } catch (error) {
+    console.error('Login Error:', error);
+
+    Swal.fire({
+      icon: 'error',
+      title: 'Something went wrong',
+      text: 'Please try again later.',
+      confirmButtonColor: '#2563eb'
+    });
+
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <div className="auth-container">
