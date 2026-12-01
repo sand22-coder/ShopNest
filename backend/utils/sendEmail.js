@@ -1,54 +1,57 @@
-const { Resend } = require("resend");
-
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 const sendEmail = async ({ email, subject, message }) => {
   console.log("📧 sendEmail function called");
   console.log("Recipient:", email);
 
   try {
-    // Check environment variables
-    if (!process.env.RESEND_API_KEY) {
-      console.error("❌ RESEND_API_KEY is missing");
+    const apiKey = process.env.BREVO_API_KEY;
+    const senderEmail = process.env.BREVO_SENDER_EMAIL;
+
+    if (!apiKey || !senderEmail) {
+      console.error("❌ Brevo environment variables missing");
       return false;
     }
 
-    if (!process.env.RESEND_FROM_EMAIL) {
-      console.error("❌ RESEND_FROM_EMAIL is missing");
+    console.log("📨 Sending email through Brevo API...");
+
+    const response = await fetch(
+      "https://api.brevo.com/v3/smtp/email",
+      {
+        method: "POST",
+        headers: {
+          "accept": "application/json",
+          "api-key": apiKey,
+          "content-type": "application/json"
+        },
+        body: JSON.stringify({
+          sender: {
+            name: "ShopNest",
+            email: senderEmail
+          },
+          to: [
+            {
+              email: email
+            }
+          ],
+          subject: subject,
+          htmlContent: message
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      console.error("❌ Brevo email error:", data);
       return false;
     }
 
-    // Send email using Resend API
-    console.log("📨 Sending email through Resend API...");
-
-    const { data, error } = await resend.emails.send({
-      from: process.env.RESEND_FROM_EMAIL,
-      to: email,
-      subject: subject,
-      html: message,
-    });
-
-    // Check Resend error
-    if (error) {
-      console.error("❌ Resend email error:");
-      console.error("Error name:", error.name);
-      console.error("Error message:", error.message);
-
-      return false;
-    }
-
-    console.log("✅ Email accepted by Resend");
-    console.log("Recipient:", email);
-    console.log("Resend Email ID:", data?.id);
+    console.log("✅ Email accepted by Brevo");
+    console.log("Brevo Message ID:", data.messageId);
 
     return true;
 
   } catch (error) {
-    console.error(
-      `❌ Failed to send email to ${email}:`,
-      error.message
-    );
-
+    console.error("❌ Failed to send email:", error.message);
     return false;
   }
 };
