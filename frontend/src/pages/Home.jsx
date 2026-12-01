@@ -265,7 +265,6 @@ const Home = () => {
 
 
 
-{
 
       {/* Shop by Category */}
 <section className="category-section">
@@ -374,7 +373,7 @@ const Home = () => {
 
 
 
-/* Why ShopNest */}
+{/* Why ShopNest */}
 <section className="why-shopnest-section">
 
   <div className="section-heading">
