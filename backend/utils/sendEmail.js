@@ -1,42 +1,45 @@
-const nodemailer = require('nodemailer');
+const { Resend } = require("resend");
+
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const sendEmail = async ({ email, subject, message }) => {
   console.log("📧 sendEmail function called");
   console.log("Recipient:", email);
 
   try {
-    // 1. Create transporter
-    const transporter = nodemailer.createTransport({
-  service: 'gmail',
+    // Check environment variables
+    if (!process.env.RESEND_API_KEY) {
+      console.error("❌ RESEND_API_KEY is missing");
+      return false;
+    }
 
-  auth: {
-    user: process.env.GMAIL_USER,
-    pass: process.env.GMAIL_PASS
-  },
+    if (!process.env.RESEND_FROM_EMAIL) {
+      console.error("❌ RESEND_FROM_EMAIL is missing");
+      return false;
+    }
 
-  connectionTimeout: 10000,
-  greetingTimeout: 10000,
-  socketTimeout: 20000
-});
-    // 2. Create email options
-    const mailOptions = {
-      from: `"ShopNest Support" <${process.env.GMAIL_USER}>`,
+    // Send email using Resend API
+    console.log("📨 Sending email through Resend API...");
+
+    const { data, error } = await resend.emails.send({
+      from: process.env.RESEND_FROM_EMAIL,
       to: email,
-      subject,
+      subject: subject,
       html: message,
-    };
+    });
 
-    // 3. Check Gmail SMTP connection
-    await transporter.verify();
-    console.log("✅ Gmail SMTP connection is ready");
+    // Check Resend error
+    if (error) {
+      console.error("❌ Resend email error:");
+      console.error("Error name:", error.name);
+      console.error("Error message:", error.message);
 
-    // 4. Send email
-    console.log("📨 Sending email now...");
+      return false;
+    }
 
-    const info = await transporter.sendMail(mailOptions);
-
-    console.log(`✅ Email successfully sent to ${email}`);
-    console.log("Message ID:", info.messageId);
+    console.log("✅ Email accepted by Resend");
+    console.log("Recipient:", email);
+    console.log("Resend Email ID:", data?.id);
 
     return true;
 
