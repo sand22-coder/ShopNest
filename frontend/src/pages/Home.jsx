@@ -2,11 +2,22 @@ import ProductSkeleton from "../components/ProductSkeleton";
 import { getRecentlyViewed } from "../utils/recentlyViewed";
 import React, { useEffect, useState } from 'react';
 import ProductCard from '../components/ProductCard';
+import { Link } from 'react-router-dom';
 import '../styles/Home.css';
+
+const API_BASE_URL = (
+  process.env.REACT_APP_API_URL ||
+  'https://shopnest-backend-399l.onrender.com'
+).replace(/\/+$/, '');
+
+const PRODUCTS_API_URL = API_BASE_URL.endsWith('/api')
+  ? `${API_BASE_URL}/products`
+  : `${API_BASE_URL}/api/products`;
 
 const Home = () => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [productsError, setProductsError] = useState('');
 
 
 
@@ -23,10 +34,14 @@ const Home = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setShowBackToTop(window.scrollY > 300);
+      const shouldShow = window.scrollY > 350;
+      setShowBackToTop((current) =>
+        current === shouldShow ? current : shouldShow
+      );
     };
 
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
@@ -37,63 +52,54 @@ const Home = () => {
   
   // Fetch product
  useEffect(() => {
+  const controller = new AbortController();
+
   const fetchProducts = async () => {
+    setLoading(true);
+    setProductsError('');
+
     try {
-      const res = await fetch('https://shopnest-backend-399l.onrender.com/api/products');
-      const data = await res.json();
+      const res = await fetch(PRODUCTS_API_URL, {
+        signal: controller.signal,
+      });
+
+      const data = await res.json().catch(() => ({}));
 
       if (!res.ok) {
-        throw new Error(data.message || 'Failed to fetch products');
+        throw new Error(data.message || 'Products load nahi ho paaye.');
       }
 
-      // API se products ki list
+      // Backend response array ya { products: [...] } dono handle karega.
       const productList = Array.isArray(data)
         ? data
         : Array.isArray(data.products)
           ? data.products
           : [];
 
-      // Latest added products first
       const latestProducts = [...productList].sort((a, b) => {
         return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
       });
 
-      // Home page par latest 10 products
+      // Home page par backend se latest 12 products.
       setProducts(latestProducts.slice(0, 12));
-
     } catch (error) {
-      console.error('Home products fetch error:', error);
+      if (error.name !== 'AbortError') {
+        console.error('Home products fetch error:', error);
+        setProductsError(error.message || 'Products load nahi ho paaye.');
+      }
     } finally {
-      setLoading(false);
+      if (!controller.signal.aborted) {
+        setLoading(false);
+      }
     }
   };
 
   fetchProducts();
+
+  return () => controller.abort();
 }, []);
 
 
-  useEffect(() => {
-  const savedScrollPosition = sessionStorage.getItem('homeCategoryScroll');
-
-  if (savedScrollPosition !== null) {
-    requestAnimationFrame(() => {
-      window.scrollTo({
-        top: Number(savedScrollPosition),
-        behavior: 'smooth'
-      });
-
-      sessionStorage.removeItem('homeCategoryScroll');
-    });
-  }
-}, []);
-
-
-const saveCategoryScroll = (e) => {
-  const cardPosition =
-    e.currentTarget.getBoundingClientRect().top + window.scrollY - 100;
-
-  sessionStorage.setItem('homeCategoryScroll', cardPosition);
-};
 
   return (
     <div className="home-container">
@@ -121,9 +127,9 @@ const saveCategoryScroll = (e) => {
 
           <div className="hero-buttons">
 
-            <a href="/shop" className="hero-btn primary-btn">
+            <Link to="/shop" className="hero-btn primary-btn">
               Shop Now →
-            </a>
+            </Link>
 
             <a href="#featured-products" className="hero-btn secondary-btn">
               Explore Products
@@ -174,6 +180,93 @@ const saveCategoryScroll = (e) => {
       </section>
 
 
+      {/* Featured Products */}
+<section className="featured-section" id="featured-products">
+
+  <div className="section-heading">
+    <div>
+      <span className="section-subtitle">
+        Handpicked for you
+      </span>
+
+      <h2>Featured Products</h2>
+    </div>
+
+    <Link to="/shop" className="view-all-link">
+      View All →
+    </Link>
+  </div>
+
+  {productsError && !loading && (
+    <p className="home-products-error" role="alert">
+      {productsError} Please check your connection and try again.
+    </p>
+  )}
+
+  {loading ? (
+    <div className="product-grid">
+      {Array.from({ length: 4 }).map((_, index) => (
+        <ProductSkeleton key={index} />
+      ))}
+    </div>
+    ) : (
+    <>
+      <div className="product-grid">
+        {products.length > 0 ? (
+          products.map((product) => (
+            <ProductCard
+              key={product._id}
+              product={product}
+            />
+          ))
+        ) : (
+          <p className="home-no-products">
+            No products available right now.
+          </p>
+        )}
+      </div>
+
+
+
+
+      {recentlyViewed.length > 0 && (
+  <section className="recently-viewed-section">
+    <div className="section-heading">
+      <h2>Recently Viewed</h2>
+      <p>Pick up where you left off</p>
+    </div>
+
+    <div className="products-grid">
+      {recentlyViewed.map((product) => (
+        <ProductCard
+          key={product._id || product.id}
+          product={product}
+        />
+      ))}
+    </div>
+  </section>
+)}
+
+
+
+
+      {/* View All Products Button */}
+      <div className="home-view-all-products">
+        <Link to="/shop" className="home-view-all-products-btn">
+          View All Products →
+        </Link>
+      </div>
+    </>
+  )}
+
+</section>
+
+
+
+
+
+{
+
       {/* Shop by Category */}
 <section className="category-section">
 
@@ -189,41 +282,41 @@ const saveCategoryScroll = (e) => {
 
   <div className="category-grid">
 
-    <a href="/shop?category=Electronics" className="category-card" onClick={saveCategoryScroll}>
+    <Link to="/shop?category=Electronics" className="category-card">
       <div className="category-icon">🎧</div>
       <h3>Electronics</h3>
       <p>Explore gadgets</p>
-    </a>
+    </Link>
 
-    <a href="/shop?category=Fashion" className="category-card" onClick={saveCategoryScroll}>
+    <Link to="/shop?category=Fashion" className="category-card">
       <div className="category-icon">👕</div>
       <h3>Fashion</h3>
       <p>Style your look</p>
-    </a>
+    </Link>
 
-    <a href="/shop?category=Home" className="category-card" onClick={saveCategoryScroll}>
+    <Link to="/shop?category=Home" className="category-card">
       <div className="category-icon">🏠</div>
       <h3>Home & Living</h3>
       <p>Make it comfortable</p>
-    </a>
+    </Link>
 
-    <a href="/shop?category=Accessories" className="category-card" onClick={saveCategoryScroll}>
+    <Link to="/shop?category=Accessories" className="category-card">
       <div className="category-icon">⌚</div>
       <h3>Accessories</h3>
       <p>Complete your style</p>
-    </a>
+    </Link>
 
-    <a href="/shop?category=Sports" className="category-card" onClick={saveCategoryScroll}>
+    <Link to="/shop?category=Sports" className="category-card">
       <div className="category-icon">⚽</div>
       <h3>Sports</h3>
       <p>Stay active</p>
-    </a>
+    </Link>
 
-    <a href="/shop?category=All" className="category-card" onClick={saveCategoryScroll}>
+    <Link to="/shop?category=All" className="category-card">
       <div className="category-icon">🛍️</div>
       <h3>All Products</h3>
       <p>Discover everything</p>
-    </a>
+    </Link>
 
   </div>
 
@@ -254,9 +347,9 @@ const saveCategoryScroll = (e) => {
       special for yourself.
     </p>
 
-    <a href="/shop" className="home-offer-btn">
+    <Link to="/shop" className="home-offer-btn">
       Start Shopping →
-    </a>
+    </Link>
 
   </div>
 
@@ -278,7 +371,10 @@ const saveCategoryScroll = (e) => {
 </section>
 
 
-{/* Why ShopNest */}
+
+
+
+/* Why ShopNest */}
 <section className="why-shopnest-section">
 
   <div className="section-heading">
@@ -335,85 +431,6 @@ const saveCategoryScroll = (e) => {
 
 
 
-      {/* Featured Products */}
-<section className="featured-section" id="featured-products">
-
-  <div className="section-heading">
-    <div>
-      <span className="section-subtitle">
-        Handpicked for you
-      </span>
-
-      <h2>Featured Products</h2>
-    </div>
-
-    <a href="/shop" className="view-all-link">
-      View All →
-    </a>
-  </div>
-
-  {loading ? (
-    <div className="product-grid">
-      {Array.from({ length: 4 }).map((_, index) => (
-        <ProductSkeleton key={index} />
-      ))}
-    </div>
-    ) : (
-    <>
-      <div className="product-grid">
-        {products.length > 0 ? (
-          products.map((product) => (
-            <ProductCard
-              key={product._id}
-              product={product}
-            />
-          ))
-        ) : (
-          <p className="home-no-products">
-            No products available right now.
-          </p>
-        )}
-      </div>
-
-
-
-
-      {recentlyViewed.length > 0 && (
-  <section className="recently-viewed-section">
-    <div className="section-heading">
-      <h2>Recently Viewed</h2>
-      <p>Pick up where you left off</p>
-    </div>
-
-    <div className="products-grid">
-      {recentlyViewed.map((product) => (
-        <ProductCard
-          key={product._id || product.id}
-          product={product}
-        />
-      ))}
-    </div>
-  </section>
-)}
-
-
-
-
-
-      {/* View All Products Button */}
-      <div className="home-view-all-products">
-        <a href="/shop" className="home-view-all-products-btn">
-          View All Products →
-        </a>
-      </div>
-    </>
-  )}
-
-</section>
-
-
-
-
 
 {/* ShopNest Shopping Experience */}
 <section className="shopping-experience-section">
@@ -444,9 +461,9 @@ const saveCategoryScroll = (e) => {
         for your everyday needs.
       </p>
 
-      <a href="/shop">
+      <Link to="/shop">
         Explore Collection →
-      </a>
+      </Link>
     </div>
 
 
@@ -464,9 +481,9 @@ const saveCategoryScroll = (e) => {
         you truly love.
       </p>
 
-      <a href="/shop">
+      <Link to="/shop">
         Find Products →
-      </a>
+      </Link>
     </div>
 
 
@@ -484,9 +501,9 @@ const saveCategoryScroll = (e) => {
         simple, enjoyable and convenient.
       </p>
 
-      <a href="/shop">
+      <Link to="/shop">
         Start Shopping →
-      </a>
+      </Link>
     </div>
 
   </div>
@@ -514,9 +531,9 @@ const saveCategoryScroll = (e) => {
       something special today.
     </p>
 
-    <a href="/shop" className="join-banner-button">
+    <Link to="/shop" className="join-banner-button">
       Explore ShopNest →
-    </a>
+    </Link>
 
   </div>
 
@@ -550,7 +567,9 @@ const saveCategoryScroll = (e) => {
 
 {showBackToTop && (
   <button
+    type="button"
     className="back-to-top"
+    title="Back to top"
     onClick={() =>
       window.scrollTo({
         top: 0,

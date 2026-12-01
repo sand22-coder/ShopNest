@@ -3,14 +3,13 @@ import {
   Link,
   NavLink,
   useNavigate,
-  useLocation
+  useLocation,
 } from "react-router-dom";
 
 import { AuthContext } from "../context/AuthContext";
 import { useSelector } from "react-redux";
 
 import "../styles/navbar.css";
-
 
 const Navbar = () => {
   const { user, logout } = useContext(AuthContext);
@@ -24,259 +23,342 @@ const Navbar = () => {
 
   const [menuOpen, setMenuOpen] = useState(false);
 
-
   // Cart total quantity
-  const cartCount = cartItems.reduce(
-    (total, item) =>
-      total + Number(item.quantity || item.qty || 1),
-    0
-  );
+  const cartCount = cartItems.reduce((total, item) => {
+    return total + (Number(item.quantity || item.qty) || 1);
+  }, 0);
 
+  // Admin access
+  const isAdmin =
+    user && ["admin", "superadmin"].includes(user.role);
 
-  // Close mobile menu when route changes
+  // Close drawer when route changes
   useEffect(() => {
     setMenuOpen(false);
   }, [location.pathname]);
 
+  // Prevent background scrolling when drawer is open
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
 
-  // Logout
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
   const handleLogout = () => {
     setMenuOpen(false);
-
     logout();
-
     navigate("/login");
   };
 
-
-  // Navigation link class
-  const getNavLinkClass = ({ isActive }) => {
-    return isActive
-      ? "navbar-link active"
-      : "navbar-link";
+  const getUserName = () => {
+    return user?.name || user?.username || "User";
   };
 
+  const getUserInitial = () => {
+    return getUserName().charAt(0).toUpperCase();
+  };
+
+  const navLinkClass = ({ isActive }) =>
+    isActive ? "navbar-link active" : "navbar-link";
 
   return (
-    <header className="shopnest-navbar">
+    <>
+      {/* Main Navbar */}
+      <header className="shopnest-navbar">
 
-      <nav className="navbar-container">
-
-        {/* =========================
-            BRAND LOGO
-        ========================= */}
-
-        <Link
-          to="/"
-          className="navbar-brand"
-          onClick={() => setMenuOpen(false)}
-        >
-
-          <div className="navbar-logo-box">
+        {/* Logo */}
+        <div className="navbar-brand">
+          <Link to="/" className="brand-link">
             <img
               src="/ShopNestLogo.png"
-              alt="ShopNest Logo"
+              alt="ShopNest"
+              className="brand-logo"
             />
-          </div>
 
-          <span className="navbar-brand-name">
-            Shop<span>Nest</span>
-          </span>
-
-        </Link>
-
-
-        {/* =========================
-            DESKTOP NAVIGATION
-        ========================= */}
-
-        <div
-          className={`navbar-menu ${
-            menuOpen ? "navbar-menu-open" : ""
-          }`}
-        >
-
-          <ul className="navbar-links">
-
-            <li>
-              <NavLink
-                to="/"
-                end
-                className={getNavLinkClass}
-              >
-                Home
-              </NavLink>
-            </li>
-
-            <li>
-              <NavLink
-                to="/shop"
-                className={getNavLinkClass}
-              >
-                Shop
-              </NavLink>
-            </li>
-
-            <li>
-              <NavLink
-                to="/cart"
-                className={getNavLinkClass}
-              >
-                Cart
-              </NavLink>
-            </li>
-
-          </ul>
-
-
-          {/* =========================
-              RIGHT SIDE ACTIONS
-          ========================= */}
-
-          <div className="navbar-actions">
-
-            {/* Cart */}
-            <Link
-              to="/cart"
-              className="navbar-cart-btn"
-              aria-label={`Shopping cart with ${cartCount} items`}
-            >
-
-              <span className="navbar-cart-icon">
-                🛒
-              </span>
-
-              <span className="navbar-cart-text">
-                Cart
-              </span>
-
-              <span className="navbar-cart-count">
-                {cartCount}
-              </span>
-
-            </Link>
-
-
-            {/* Logged In User */}
-            {user ? (
-              <div className="navbar-user-area">
-
-                <Link
-                  to="/profile"
-                  className="navbar-profile-link"
-                >
-
-                  <div className="navbar-user-avatar">
-                    {user.profileImage ? (
-                      <img
-                        src={user.profileImage}
-                        alt={user.name}
-                      />
-                    ) : (
-                      <span>
-                        {user.name?.charAt(0)?.toUpperCase() || "U"}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="navbar-user-info">
-                    <span className="navbar-user-greeting">
-                      Welcome
-                    </span>
-
-                    <span className="navbar-user-name">
-                      {user.name}
-                    </span>
-                  </div>
-
-                </Link>
-
-
-                {/* Account Settings */}
-                <Link
-                  to="/account-settings"
-                  className="navbar-settings-link"
-                  title="Account Settings"
-                >
-                  ⚙
-                </Link>
-
-
-                {/* Admin Panel */}
-                {["admin", "superadmin"].includes(user.role) && (
-                  <Link
-                    to={
-                      user.role === "superadmin"
-                        ? "/admin"
-                        : "/admin/products"
-                    }
-                    className="navbar-admin-link"
-                  >
-                    Admin
-                  </Link>
-                )}
-
-
-                {/* Logout */}
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  className="navbar-logout-btn"
-                >
-                  Logout
-                </button>
-
-              </div>
-            ) : (
-              <div className="navbar-auth-buttons">
-
-                <Link
-                  to="/login"
-                  className="navbar-login-btn"
-                >
-                  Login
-                </Link>
-
-                <Link
-                  to="/register"
-                  className="navbar-register-btn"
-                >
-                  Sign Up
-                </Link>
-
-              </div>
-            )}
-
-          </div>
-
+            <span className="brand-name">
+              Shop<span>Nest</span>
+            </span>
+          </Link>
         </div>
 
+        {/* Desktop Navigation */}
+        <nav className="desktop-nav">
 
-        {/* =========================
-            MOBILE MENU BUTTON
-        ========================= */}
+          <NavLink to="/" end className={navLinkClass}>
+            Home
+          </NavLink>
 
-        <button
-          type="button"
-          className={`navbar-toggle ${
-            menuOpen ? "navbar-toggle-active" : ""
-          }`}
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
-        >
+          <NavLink to="/shop" className={navLinkClass}>
+            Shop
+          </NavLink>
 
-          <span></span>
-          <span></span>
-          <span></span>
+          <NavLink to="/cart" className={navLinkClass}>
+            Cart
+          </NavLink>
 
-        </button>
+        </nav>
+
+        {/* Desktop Right Section */}
+        <div className="navbar-right">
+
+          {/* Desktop Cart */}
+          <Link to="/cart" className="desktop-cart">
+            <span className="cart-icon">🛒</span>
+
+            <span>Cart</span>
+
+            <span className="cart-badge">
+              {cartCount}
+            </span>
+          </Link>
+
+          {/* User Profile */}
+          {user && (
+            <Link to="/profile" className="desktop-user">
+
+              <div className="user-avatar">
+                {user.profileImage ? (
+                  <img
+                    src={user.profileImage}
+                    alt="Profile"
+                  />
+                ) : (
+                  getUserInitial()
+                )}
+              </div>
+
+              <div className="user-info">
+                <span className="user-welcome">
+                  Welcome
+                </span>
+
+                <strong>{getUserName()}</strong>
+              </div>
+
+            </Link>
+          )}
+
+          {/* Settings Text */}
+          {user && (
+            <Link
+              to="/account-settings"
+              className="desktop-settings"
+            >
+              Settings
+            </Link>
+          )}
+
+          {/* Hamburger Button */}
+          <button
+            className={`navbar-menu-button ${
+              menuOpen ? "menu-open" : ""
+            }`}
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Open menu"
+            aria-expanded={menuOpen}
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+        </div>
+      </header>
+
+      {/* Mobile Bottom Navigation */}
+      <nav className="mobile-bottom-nav">
+
+        <NavLink to="/" end className="mobile-nav-item">
+          <span className="mobile-nav-icon">⌂</span>
+          <span>Home</span>
+        </NavLink>
+
+        <NavLink to="/shop" className="mobile-nav-item">
+          <span className="mobile-nav-icon">🛍️</span>
+          <span>Shop</span>
+        </NavLink>
+
+        <NavLink to="/cart" className="mobile-nav-item">
+          <span className="mobile-cart-icon">
+            🛒
+            {cartCount > 0 && (
+              <span className="mobile-cart-badge">
+                {cartCount}
+              </span>
+            )}
+          </span>
+
+          <span>Cart</span>
+        </NavLink>
+
+        <NavLink to="/profile" className="mobile-nav-item">
+          <span className="mobile-profile-icon">
+            {user?.profileImage ? (
+              <img
+                src={user.profileImage}
+                alt="Profile"
+              />
+            ) : (
+              user ? getUserInitial() : "👤"
+            )}
+          </span>
+
+          <span>Profile</span>
+        </NavLink>
 
       </nav>
 
-    </header>
+      {/* Drawer Overlay */}
+      <div
+        className={`navbar-overlay ${
+          menuOpen ? "overlay-visible" : ""
+        }`}
+        onClick={() => setMenuOpen(false)}
+      />
+
+      {/* Right Side Drawer */}
+      <aside
+        className={`navbar-drawer ${
+          menuOpen ? "drawer-open" : ""
+        }`}
+      >
+
+        {/* Drawer Header */}
+        <div className="drawer-header">
+
+          <div className="drawer-brand">
+            <img
+              src="/ShopNestLogo.png"
+              alt="ShopNest"
+            />
+
+            <span>
+              Shop<span>Nest</span>
+            </span>
+          </div>
+
+          <button
+            className="drawer-close"
+            onClick={() => setMenuOpen(false)}
+            aria-label="Close menu"
+          >
+            ×
+          </button>
+
+        </div>
+
+        {/* Drawer Links */}
+        <div className="drawer-content">
+
+          <div className="drawer-main-links">
+
+            <NavLink
+              to="/"
+              end
+              className="drawer-link"
+            >
+              <span>⌂</span>
+              Home
+            </NavLink>
+
+            <NavLink
+              to="/shop"
+              className="drawer-link"
+            >
+              <span>🛍️</span>
+              Shop
+            </NavLink>
+
+          </div>
+
+          <div className="drawer-divider"></div>
+
+          {/* Cart */}
+          <Link to="/cart" className="drawer-cart">
+
+            <span className="drawer-cart-icon">
+              🛒
+            </span>
+
+            <span>Cart</span>
+
+            <span className="cart-badge">
+              {cartCount}
+            </span>
+
+          </Link>
+
+          {/* User Info */}
+          {user && (
+            <Link to="/profile" className="drawer-user">
+
+              <div className="drawer-avatar">
+                {user.profileImage ? (
+                  <img
+                    src={user.profileImage}
+                    alt="Profile"
+                  />
+                ) : (
+                  getUserInitial()
+                )}
+              </div>
+
+              <div className="drawer-user-info">
+                <span>Welcome</span>
+                <strong>{getUserName()}</strong>
+              </div>
+
+            </Link>
+          )}
+
+          {/* Settings */}
+          {user && (
+            <Link
+              to="/account-settings"
+              className="drawer-settings"
+            >
+              Settings
+            </Link>
+          )}
+
+          {/* Admin */}
+          {isAdmin && (
+            <Link
+              to={
+                user.role === "superadmin"
+                  ? "/admin"
+                  : "/admin/products"
+              }
+              className="drawer-admin"
+            >
+              Admin Panel
+            </Link>
+          )}
+
+          {/* Login / Logout */}
+          {user ? (
+            <button
+              className="drawer-logout"
+              onClick={handleLogout}
+            >
+              Logout
+            </button>
+          ) : (
+            <Link
+              to="/login"
+              className="drawer-login"
+            >
+              Login
+            </Link>
+          )}
+
+        </div>
+
+      </aside>
+    </>
   );
 };
-
 
 export default Navbar;

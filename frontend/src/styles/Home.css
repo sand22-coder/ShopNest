@@ -1262,436 +1262,244 @@
 
 
 
+/* ==============================
+   SHOPNEST HOME PAGE REFINEMENTS
+   Product-first layout + responsive fixes
+================================ */
 
+.home-container,
+.home-container * {
+  box-sizing: border-box;
+}
 
-/* ======================================
-   SHOPNEST - RECENTLY VIEWED
-====================================== */
+.home-container {
+  width: 100%;
+  max-width: 1400px;
+  padding: clamp(18px, 3vw, 42px) clamp(14px, 4vw, 56px);
+  margin-inline: auto;
+}
+
+.featured-section {
+  margin-top: clamp(34px, 5vw, 64px);
+  scroll-margin-top: 100px;
+}
+
+.featured-section .section-heading {
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.featured-section .section-heading h2 {
+  font-size: clamp(25px, 3vw, 36px);
+  line-height: 1.2;
+}
+
+.featured-section .product-grid,
+.recently-viewed-section .products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(12px, 1.8vw, 24px);
+  width: 100%;
+}
+
+.featured-section .product-grid > *,
+.recently-viewed-section .products-grid > * {
+  min-width: 0;
+  max-width: 100%;
+}
 
 .recently-viewed-section {
-  width: 100%;
-  max-width: 1150px;
-
-  margin: 35px auto;
-  padding: 25px 20px;
-
-  box-sizing: border-box;
-
-  background: #ffffff;
-
-  border-radius: 14px;
+  margin-top: clamp(35px, 4vw, 55px);
 }
 
-
-/* ======================================
-   HEADER
-====================================== */
-
-.recently-viewed-header {
-  display: flex;
-  justify-content: space-between;
+.recently-viewed-section .section-heading {
   align-items: center;
-
-  gap: 15px;
-
-  margin-bottom: 22px;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
-
-.recently-viewed-heading h2 {
+.recently-viewed-section .section-heading h2 {
   margin: 0;
-
-  font-size: 23px;
-  font-weight: 700;
-
-  color: #191919;
+  color: #fff;
+  font-size: clamp(22px, 2.5vw, 30px);
 }
 
-
-.recently-viewed-heading h2 span {
-  color: #ff6b00;
+.recently-viewed-section .section-heading p {
+  margin: 0;
+  color: #a7a7ae;
+  font-size: 14px;
 }
 
-
-.recently-viewed-heading p {
-  margin: 6px 0 0;
-
-  font-size: 13px;
-
-  color: #777777;
-}
-
-
-.recently-viewed-count {
-  padding: 6px 12px;
-
-  font-size: 12px;
-  font-weight: 600;
-
-  color: #ff6b00;
-
-  background: #fff1e6;
-
-  border-radius: 20px;
-
-  white-space: nowrap;
-}
-
-
-/* ======================================
-   PRODUCT GRID
-====================================== */
-
-.recently-viewed-grid {
-  display: grid;
-
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-
-  gap: 16px;
-}
-
-
-/* ======================================
-   PRODUCT CARD
-====================================== */
-
-.recent-product-card {
-  position: relative;
-
-  min-width: 0;
-
-  background: #19191c;
-
-  border: 1px solid #29292d;
-
+.home-products-error {
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border: 1px solid rgba(239, 68, 68, 0.35);
   border-radius: 12px;
-
-  overflow: hidden;
-
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
-
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    border-color 0.25s ease;
+  background: rgba(239, 68, 68, 0.08);
+  color: #fecaca;
+  line-height: 1.6;
 }
 
-
-.recent-product-card:hover {
-  transform: translateY(-5px);
-
-  border-color: #ff6b00;
-
-  box-shadow: 0 8px 20px rgba(255, 107, 0, 0.18);
+.home-no-products {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 0;
+  padding: 28px 16px;
+  border: 1px dashed #3b3b40;
+  border-radius: 16px;
+  color: #c5c5cb;
+  text-align: center;
 }
 
+.back-to-top {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(22px, env(safe-area-inset-bottom));
+  z-index: 1100;
 
-/* ======================================
-   REMOVE BUTTON
-====================================== */
-
-.recent-product-remove {
-  position: absolute;
-
-  top: 8px;
-  right: 8px;
-
-  z-index: 2;
-
-  width: 25px;
-  height: 25px;
-
-  display: flex;
-  justify-content: center;
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
 
+  width: 52px;
+  height: 52px;
   padding: 0;
 
-  border: none;
-  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ff8a24, #f45100);
+  color: #fff;
 
-  background: rgba(20, 20, 20, 0.75);
-
-  color: #ffffff;
-
-  font-size: 19px;
+  font-size: 27px;
+  font-weight: 800;
   line-height: 1;
-
   cursor: pointer;
 
-  transition:
-    background 0.2s ease,
-    transform 0.2s ease;
+  box-shadow: 0 12px 30px rgba(244, 81, 0, 0.32);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
-
-.recent-product-remove:hover {
-  background: #ff6b00;
-
-  transform: scale(1.08);
+.back-to-top:hover {
+  transform: translateY(-4px);
+  filter: brightness(1.06);
+  box-shadow: 0 16px 34px rgba(244, 81, 0, 0.42);
 }
 
-
-/* ======================================
-   PRODUCT IMAGE
-====================================== */
-
-.recent-product-image {
-  display: block;
-
-  width: 100%;
-  height: 135px;
-
-  overflow: hidden;
-
-  background: #f5f5f5;
+.back-to-top:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
 }
 
-
-.recent-product-image img {
-  display: block;
-
-  width: 100%;
-  height: 100%;
-
-  object-fit: cover;
-
-  transition: transform 0.3s ease;
-}
-
-
-.recent-product-card:hover
-.recent-product-image img {
-  transform: scale(1.05);
-}
-
-
-.recent-product-no-image {
-  width: 100%;
-  height: 100%;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  color: #888888;
-
-  font-size: 13px;
-}
-
-
-/* ======================================
-   PRODUCT INFORMATION
-====================================== */
-
-.recent-product-info {
-  padding: 12px;
-}
-
-
-.recent-product-name {
-  display: -webkit-box;
-
-  min-height: 39px;
-
-  margin: 0 0 8px;
-
-  overflow: hidden;
-
-  color: #ffffff;
-
-  font-size: 14px;
-  font-weight: 600;
-
-  line-height: 1.4;
-
-  text-decoration: none;
-
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-}
-
-
-.recent-product-name:hover {
-  color: #ff8a35;
-}
-
-
-/* ======================================
-   PRICE
-====================================== */
-
-.recent-product-price {
-  margin: 0 0 12px;
-
-  color: #ff6b00;
-
-  font-size: 16px;
-  font-weight: 700;
-}
-
-
-/* ======================================
-   VIEW DETAILS BUTTON
-====================================== */
-
-.recent-product-btn {
-  display: block;
-
-  width: 100%;
-
-  padding: 9px 10px;
-
-  box-sizing: border-box;
-
-  text-align: center;
-  text-decoration: none;
-
-  color: #ffffff;
-
-  background: #ff6b00;
-
-  border-radius: 7px;
-
-  font-size: 12px;
-  font-weight: 600;
-
-  transition:
-    background 0.2s ease,
-    transform 0.2s ease;
-}
-
-
-.recent-product-btn:hover {
-  background: #e85f00;
-
-  transform: translateY(-1px);
-}
-
-
-/* ======================================
-   TABLET
-====================================== */
-
-@media (max-width: 900px) {
-  .recently-viewed-grid {
+@media (max-width: 1100px) {
+  .featured-section .product-grid,
+  .recently-viewed-section .products-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 
+  .shopnest-hero {
+    gap: 28px;
+    padding: 42px clamp(24px, 4vw, 46px);
+  }
+}
+
+@media (max-width: 760px) {
+  .featured-section .product-grid,
+  .recently-viewed-section .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 13px;
   }
 
-  .recent-product-image {
-    height: 125px;
+  .shopnest-hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 32px 22px;
+  }
+
+  .hero-visual {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .hero-image-box {
+    max-width: 100%;
+  }
+
+  .floating-card-top {
+    right: 2px;
+  }
+
+  .floating-card-bottom {
+    left: 2px;
+  }
+
+  .home-container {
+    padding: 18px 14px;
+  }
+
+  .home-offer-section,
+  .shopnest-join-section {
+    max-width: 100%;
+  }
+
+  .section-heading {
+    align-items: flex-start;
   }
 }
 
-
-/* ======================================
-   MOBILE
-====================================== */
-
-@media (max-width: 600px) {
-  .recently-viewed-section {
-    margin: 25px auto;
-
-    padding: 18px 14px;
-
-    border-radius: 10px;
+@media (max-width: 480px) {
+  .featured-section .product-grid,
+  .recently-viewed-section .products-grid {
+    gap: 10px;
   }
 
-
-  .recently-viewed-header {
-    margin-bottom: 16px;
+  .featured-section .section-heading {
+    margin-bottom: 18px;
   }
 
-
-  .recently-viewed-heading h2 {
-    font-size: 19px;
+  .featured-section .section-heading h2 {
+    font-size: 24px;
   }
 
+  .view-all-link {
+    padding-top: 5px;
+    white-space: nowrap;
+  }
 
-  .recently-viewed-heading p {
+  .back-to-top {
+    width: 46px;
+    height: 46px;
+    right: 14px;
+    bottom: 18px;
+    border-radius: 14px;
+    font-size: 24px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(34px, 10vw, 42px);
+    letter-spacing: -0.8px;
+  }
+
+  .hero-trust {
+    gap: 12px 16px;
+  }
+
+  .hero-trust div {
     font-size: 12px;
   }
 
-
-  .recently-viewed-count {
-    padding: 5px 9px;
-
-    font-size: 11px;
-  }
-
-
-  .recently-viewed-grid {
-    display: flex;
-
-    gap: 12px;
-
-    overflow-x: auto;
-    overflow-y: hidden;
-
-    padding: 3px 2px 12px;
-
-    scroll-snap-type: x mandatory;
-
-    scrollbar-width: thin;
-
-    scrollbar-color: #ff6b00 #eeeeee;
-  }
-
-
-  .recent-product-card {
-    flex: 0 0 175px;
-
-    width: 175px;
-
-    scroll-snap-align: start;
-  }
-
-
-  .recent-product-image {
-    height: 115px;
-  }
-
-
-  .recent-product-info {
-    padding: 10px;
-  }
-
-
-  .recent-product-name {
-    min-height: 36px;
-
-    font-size: 13px;
-  }
-
-
-  .recent-product-price {
-    font-size: 15px;
-  }
-
-
-  .recent-product-btn {
-    padding: 8px;
-
-    font-size: 11px;
+  .home-offer-content h2,
+  .join-banner-content h2 {
+    font-size: clamp(30px, 9vw, 36px);
   }
 }
 
-
-/* ======================================
-   SMALL MOBILE
-====================================== */
-
-@media (max-width: 360px) {
-  .recent-product-card {
-    flex-basis: 155px;
-
-    width: 155px;
-  }
-
-
-  .recent-product-image {
-    height: 105px;
+@media (prefers-reduced-motion: reduce) {
+  .home-container *,
+  .home-container *::before,
+  .home-container *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }
