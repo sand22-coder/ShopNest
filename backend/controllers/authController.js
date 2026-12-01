@@ -303,11 +303,264 @@ const forgotPassword = async (req, res) => {
     await user.save();
 
     const link = `${frontendUrl()}/reset-password?token=${token}`;
+    
+
     const sent = await sendEmail({
       email: user.email,
+
       subject: 'Reset your ShopNest password',
-      message: `<h2>Password reset</h2><p>Use the link below within 30 minutes to set a new password.</p><p><a href="${link}">Reset password</a></p><p>If you did not request this, ignore this email.</p>`
-    });
+
+      message: `
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Reset your ShopNest password</title>
+      </head>
+
+<body style="
+  margin: 0;
+  padding: 0;
+  background-color: #f1f5f9;
+  font-family: Arial, Helvetica, sans-serif;
+">
+
+  <table width="100%" cellpadding="0" cellspacing="0"
+    style="background-color:#f1f5f9; padding:30px 12px;">
+
+    <tr>
+      <td align="center">
+
+        <table width="100%" cellpadding="0" cellspacing="0"
+          style="
+            max-width:520px;
+            background:#ffffff;
+            border-radius:16px;
+            overflow:hidden;
+          ">
+
+          <!-- Header -->
+          <tr>
+            <td align="center"
+              style="
+                background:#111827;
+                padding:28px 20px;
+              ">
+
+              <h1 style="
+                margin:0;
+                color:#ffffff;
+                font-size:30px;
+                font-weight:700;
+                letter-spacing:0.5px;
+              ">
+                Shop<span style="color:#f97316;">Nest</span>
+              </h1>
+
+              <p style="
+                color:#cbd5e1;
+                font-size:13px;
+                margin:10px 0 0;
+              ">
+                Your shopping, made simple
+              </p>
+
+            </td>
+          </tr>
+
+          <!-- Main Content -->
+          <tr>
+            <td style="padding:32px 28px;">
+
+              <div style="
+                width:56px;
+                height:56px;
+                line-height:56px;
+                text-align:center;
+                background:#eff6ff;
+                border-radius:14px;
+                font-size:26px;
+                margin-bottom:22px;
+              ">
+                🔐
+              </div>
+
+              <h2 style="
+                margin:0 0 18px;
+                color:#111827;
+                font-size:25px;
+                line-height:1.3;
+              ">
+                Reset your password
+              </h2>
+
+              <p style="
+                color:#475569;
+                font-size:15px;
+                line-height:1.8;
+                margin:0 0 16px;
+              ">
+                Hello,
+              </p>
+
+              <p style="
+                color:#475569;
+                font-size:15px;
+                line-height:1.8;
+                margin:0 0 24px;
+              ">
+                We received a request to reset your ShopNest
+                account password. Click the button below to
+                create a new password and get back to shopping.
+              </p>
+
+              <!-- Button -->
+              <table cellpadding="0" cellspacing="0"
+                style="margin:0 auto 26px;">
+
+                <tr>
+                  <td align="center"
+                    bgcolor="#2563eb"
+                    style="border-radius:10px;">
+
+                    <a href="${link}"
+                      target="_blank"
+                      style="
+                        display:inline-block;
+                        padding:16px 34px;
+                        color:#ffffff;
+                        font-size:16px;
+                        font-weight:bold;
+                        text-decoration:none;
+                        border-radius:10px;
+                      ">
+                      Reset My Password
+                    </a>
+
+                  </td>
+                </tr>
+
+              </table>
+
+              <div style="
+                background:#f8fafc;
+                border:1px solid #e2e8f0;
+                border-radius:10px;
+                padding:16px;
+                margin-bottom:24px;
+              ">
+
+                <p style="
+                  color:#334155;
+                  font-size:13px;
+                  font-weight:bold;
+                  margin:0 0 6px;
+                ">
+                  ⏱ Link expires in 30 minutes
+                </p>
+
+                <p style="
+                  color:#64748b;
+                  font-size:13px;
+                  line-height:1.6;
+                  margin:0;
+                ">
+                  For your security, this password reset link
+                  can only be used for a limited time.
+                </p>
+
+              </div>
+
+              <p style="
+                color:#64748b;
+                font-size:13px;
+                line-height:1.7;
+                margin:0 0 18px;
+              ">
+                If you didn't request a password reset,
+                you can safely ignore this email.
+                Your account password will remain unchanged.
+              </p>
+
+              <hr style="
+                border:none;
+                border-top:1px solid #e2e8f0;
+                margin:24px 0;
+              ">
+
+              <p style="
+                color:#94a3b8;
+                font-size:12px;
+                line-height:1.7;
+                margin:0 0 10px;
+              ">
+                If the button doesn't work, copy and paste
+                this link into your browser:
+              </p>
+
+              <p style="
+                font-size:12px;
+                line-height:1.7;
+                word-break:break-all;
+                margin:0;
+              ">
+                <a href="${link}"
+                  target="_blank"
+                  style="color:#2563eb;">
+                  ${link}
+                </a>
+              </p>
+
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td align="center"
+              style="
+                background:#f8fafc;
+                padding:22px 20px;
+                border-top:1px solid #e2e8f0;
+              ">
+
+              <p style="
+                color:#64748b;
+                font-size:12px;
+                margin:0 0 8px;
+              ">
+                © ShopNest. All rights reserved.
+              </p>
+
+              <p style="
+                color:#94a3b8;
+                font-size:11px;
+                line-height:1.6;
+                margin:0;
+              ">
+                This is an automated security email.
+                Please do not reply.
+              </p>
+
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+
+  </table>
+
+</body>
+</html>
+`
+});
+
+
+
+
+
     if (!sent) console.error('Password reset email delivery failed. Check Gmail SMTP environment settings.');
     return res.json({ message: genericMessage });
   } catch (error) {
